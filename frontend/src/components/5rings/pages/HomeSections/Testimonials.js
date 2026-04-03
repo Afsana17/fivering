@@ -13,17 +13,19 @@ const Testimonials = () => {
   return (
     <Box sx={{ bgcolor: '#0B1120', py: { xs: 12, md: 16 } }}>
       <Container maxWidth="lg">
-        <Typography variant="h2" fontWeight={900} textAlign="center" color="#F8FAFC" sx={{ mb: 2 }}>
-          What Our <span style={{ color: '#10B981' }}>Athletes Say</span>
-        </Typography>
-        <Typography variant="h6" color="#94A3B8" textAlign="center" sx={{ mb: 8 }}>
-          Hear from the champions who train at 5RINGS Sports.
-        </Typography>
+        <Box sx={{ textAlign: 'center', mb: 6 }}>
+          <Typography variant="h2" sx={{ fontSize: { xs: '2rem', md: '2.5rem' }, fontWeight: 800, color: '#f8fafc', mb: 1 }}>
+            What Our <span style={{ color: '#10B981' }}>Athletes Say</span>
+          </Typography>
+          <Typography variant="h6" sx={{ color: '#94a3b8', maxWidth: 500, mx: 'auto' }}>
+            Hear from the champions who train at 5RINGS Sports.
+          </Typography>
+        </Box>
 
-        <Grid container spacing={4}>
+        <Grid container sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', md: 'repeat(3, 1fr)' }, gap: 3, maxWidth: 1100, mx: 'auto' }}>
           {testimonials.map((t) => (
             <Grid item xs={12} md={4} key={t.name}>
-              <Box className="glass-panel" sx={{ p: 5, borderRadius: 4, height: '100%', position: 'relative' }}>
+              <Box className="glass-panel" sx={{ p: 5, borderRadius: 4, height: '100%', position: 'relative', borderLeft: '4px solid #f59e0b' }}>
                 <Box sx={{ position: 'absolute', top: -20, left: 32, width: 44, height: 44, borderRadius: '50%', bgcolor: '#10B981', display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 8px 16px rgba(16, 185, 129, 0.4)' }}>
                   <FormatQuoteIcon sx={{ color: '#fff' }} />
                 </Box>

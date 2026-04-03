@@ -28,6 +28,13 @@ const eventSchema = new mongoose.Schema({
     ref: 'Venue',
     required: true,
   },
+  // Optional display overrides for venue name/address shown in frontend
+  venueName: {
+    type: String,
+  },
+  venueAddress: {
+    type: String,
+  },
   startDate: {
     type: Date,
     required: true,

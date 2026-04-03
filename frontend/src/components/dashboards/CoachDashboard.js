@@ -126,28 +126,59 @@ function CoachDashboard() {
   return (
     <Container maxWidth="lg" sx={{ mt: 3, mb: 4 }}>
       {/* Hero Header */}
-      <Card elevation={0} sx={{ mb: 4, background: 'linear-gradient(135deg, #0f172a 0%, #1e293b 60%, #0f172a 100%)', color: 'white', borderRadius: 3, overflow: 'hidden', position: 'relative' }}>
-        <CardContent sx={{ p: { xs: 3, md: 4 } }}>
-          <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 2 }}>
-            <Box sx={{ display: 'flex', alignItems: 'center', gap: 2 }}>
-              <Avatar sx={{ width: 52, height: 52, bgcolor: 'rgba(255,255,255,0.12)', fontSize: 26 }}>🏋️</Avatar>
+      <Card elevation={0} sx={{ 
+        mb: 4, 
+        background: 'linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%)', 
+        color: 'white', 
+        borderRadius: 4, 
+        overflow: 'hidden', 
+        position: 'relative',
+        border: '1px solid rgba(255,255,255,0.08)',
+        boxShadow: '0 8px 32px rgba(0,0,0,0.3)'
+      }}>
+        <CardContent sx={{ p: { xs: 3, md: 5 }, position: 'relative', zIndex: 2 }}>
+          <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 3 }}>
+            <Box sx={{ display: 'flex', alignItems: 'center', gap: 3 }}>
+              <Avatar sx={{ 
+                width: 64, 
+                height: 64, 
+                bgcolor: 'rgba(255,255,255,0.1)', 
+                fontSize: 32,
+                border: '2px solid rgba(255,255,255,0.2)' 
+              }}>🏋️</Avatar>
               <Box>
-                <Typography variant="h5" sx={{ fontWeight: 800, lineHeight: 1.2 }}>Coach Dashboard</Typography>
-                <Typography variant="body2" sx={{ opacity: 0.65, mt: 0.5 }}>Manage programs · Track students · Build champions</Typography>
+                <Typography variant="h3" className="text-gradient" sx={{ fontWeight: 900, mb: 0.5 }}>
+                  Coach Dashboard
+                </Typography>
+                <Typography variant="body1" sx={{ opacity: 0.7, maxWidth: 400 }}>
+                  Manage programs • Track students • Build champions
+                </Typography>
               </Box>
             </Box>
             <Button
               variant="contained"
               startIcon={<AddIcon />}
               onClick={() => { resetForm(); setOpenDialog(true); }}
-              sx={{ bgcolor: 'white', color: '#0f172a', fontWeight: 700, textTransform: 'none', px: 3, py: 1.2, borderRadius: 2, boxShadow: 'none', '&:hover': { bgcolor: 'rgba(255,255,255,0.9)' } }}
+              sx={{ 
+                bgcolor: 'white', 
+                color: '#0f172a', 
+                fontWeight: 800, 
+                textTransform: 'none', 
+                px: 4, 
+                py: 1.5, 
+                borderRadius: 2.5, 
+                boxShadow: '0 4px 14px rgba(255,255,255,0.2)', 
+                '&:hover': { bgcolor: 'rgba(255,255,255,0.9)', transform: 'translateY(-2px)' },
+                transition: 'all 0.2s'
+              }}
             >
               New Program
             </Button>
           </Box>
         </CardContent>
-        <Box sx={{ position: 'absolute', top: -40, right: -40, width: 180, height: 180, borderRadius: '50%', bgcolor: 'rgba(255,255,255,0.04)', pointerEvents: 'none' }} />
-        <Box sx={{ position: 'absolute', bottom: -60, right: 80, width: 120, height: 120, borderRadius: '50%', bgcolor: 'rgba(255,255,255,0.03)', pointerEvents: 'none' }} />
+        {/* Decorative elements */}
+        <Box sx={{ position: 'absolute', top: -60, right: -60, width: 240, height: 240, borderRadius: '50%', background: 'radial-gradient(circle, rgba(99, 102, 241, 0.15) 0%, transparent 70%)', pointerEvents: 'none' }} />
+        <Box sx={{ position: 'absolute', bottom: -80, right: 120, width: 180, height: 180, borderRadius: '50%', background: 'radial-gradient(circle, rgba(236, 72, 153, 0.1) 0%, transparent 70%)', pointerEvents: 'none' }} />
       </Card>
 
       {/* Stats */}
@@ -159,13 +190,13 @@ function CoachDashboard() {
           { label: 'Avg Rating', value: programs.length > 0 ? (programs.reduce((s, p) => s + p.rating.average, 0) / programs.length).toFixed(1) + ' ★' : '—', icon: <StarIcon sx={{ fontSize: 22 }} />, color: '#ec4899' },
         ].map((stat) => (
           <Grid item xs={6} md={3} key={stat.label}>
-            <Card elevation={0} sx={{ borderRadius: 3, border: '1px solid', borderColor: 'rgba(0,0,0,0.07)', bgcolor: 'white', boxShadow: '0 2px 12px rgba(0,0,0,0.06)', transition: 'box-shadow .2s', '&:hover': { boxShadow: '0 6px 24px rgba(0,0,0,0.10)' } }}>
-              <CardContent sx={{ p: 2.5 }}>
-                <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', mb: 1.5 }}>
-                  <Typography variant="caption" sx={{ fontWeight: 600, color: '#64748b', textTransform: 'uppercase', letterSpacing: .5 }}>{stat.label}</Typography>
-                  <Box sx={{ width: 36, height: 36, borderRadius: 2, bgcolor: `${stat.color}18`, display: 'flex', alignItems: 'center', justifyContent: 'center', color: stat.color }}>{stat.icon}</Box>
+            <Card className="glass-panel" elevation={0} sx={{ borderRadius: 4 }}>
+              <CardContent sx={{ p: 3 }}>
+                <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', mb: 2 }}>
+                  <Typography variant="caption" sx={{ fontWeight: 700, color: '#94a3b8', textTransform: 'uppercase', letterSpacing: 1.5 }}>{stat.label}</Typography>
+                  <Box sx={{ width: 44, height: 44, borderRadius: 2.5, bgcolor: `rgba(255,255,255,0.05)`, display: 'flex', alignItems: 'center', justifyContent: 'center', color: stat.color, border: '1px solid rgba(255,255,255,0.1)' }}>{stat.icon}</Box>
                 </Box>
-                <Typography variant="h4" sx={{ fontWeight: 800, color: '#0f172a' }}>{stat.value}</Typography>
+                <Typography variant="h3" sx={{ fontWeight: 900, color: '#f8fafc' }}>{stat.value}</Typography>
               </CardContent>
             </Card>
           </Grid>
@@ -173,27 +204,39 @@ function CoachDashboard() {
       </Grid>
 
       {/* Tabs Panel */}
-      <Paper elevation={0} sx={{ borderRadius: 3, border: '1px solid', borderColor: 'rgba(0,0,0,0.08)', overflow: 'hidden', mb: 3 }}>
+      <Paper className="glass-panel" elevation={0} sx={{ borderRadius: 4, overflow: 'hidden', mb: 4, bgcolor: 'transparent' }}>
         <Tabs
           value={tabValue}
           onChange={(e, v) => setTabValue(v)}
-          sx={{ px: 2, borderBottom: '1px solid', borderColor: 'rgba(0,0,0,0.07)', '& .MuiTab-root': { textTransform: 'none', fontWeight: 600, color: '#64748b', minHeight: 52, '&.Mui-selected': { color: '#0f172a' } }, '& .MuiTabs-indicator': { bgcolor: '#0f172a', height: 2.5, borderRadius: 2 } }}
+          sx={{ 
+            px: 2, 
+            borderBottom: '1px solid rgba(255,255,255,0.1)', 
+            '& .MuiTab-root': { 
+              textTransform: 'none', 
+              fontWeight: 700, 
+              color: '#94a3b8', 
+              minHeight: 64, 
+              fontSize: '0.95rem',
+              '&.Mui-selected': { color: '#6366f1' } 
+            }, 
+            '& .MuiTabs-indicator': { bgcolor: '#6366f1', height: 3, borderRadius: '3px 3px 0 0' } 
+          }}
         >
           <Tab label="Programs" />
           <Tab label="Active Students" />
           <Tab label="Completed" />
           <Tab label={
             <Badge badgeContent={unreadCount > 0 ? unreadCount : null} color="error" max={99}>
-              <Stack direction="row" alignItems="center" spacing={0.5} sx={{ px: 0.5 }}><BellIcon sx={{ fontSize: 17 }} /><span>Notifications</span></Stack>
+              <Stack direction="row" alignItems="center" spacing={1} sx={{ px: 1 }}><BellIcon sx={{ fontSize: 18 }} /><span>Notifications</span></Stack>
             </Badge>
           } />
         </Tabs>
 
         {tabValue === 0 && (
-          <TableContainer>
+          <TableContainer sx={{ overflowX: 'auto' }}>
             <Table>
               <TableHead>
-                <TableRow sx={{ '& th': { bgcolor: '#f8fafc', fontWeight: 700, fontSize: '0.75rem', textTransform: 'uppercase', letterSpacing: .5, color: '#64748b', borderBottom: '1px solid rgba(0,0,0,0.07)' } }}>
+                <TableRow sx={{ '& th': { bgcolor: 'rgba(255,255,255,0.03)', fontWeight: 800, fontSize: '0.75rem', textTransform: 'uppercase', letterSpacing: 1, color: '#94a3b8', borderBottom: '1px solid rgba(255,255,255,0.1)' } }}>
                   <TableCell>Title</TableCell>
                   <TableCell>Sport</TableCell>
                   <TableCell>Level</TableCell>
@@ -205,36 +248,39 @@ function CoachDashboard() {
               </TableHead>
               <TableBody>
                 {programs.map((program) => (
-                  <TableRow key={program._id} hover sx={{ '&:last-child td': { border: 0 } }}>
-                    <TableCell sx={{ fontWeight: 600 }}>{program.title}</TableCell>
+                  <TableRow key={program._id} hover sx={{ '&:last-child td': { border: 0 }, '& td': { borderColor: 'rgba(255,255,255,0.05)', color: '#f8fafc' } }}>
+                    <TableCell sx={{ fontWeight: 700 }}>{program.title}</TableCell>
                     <TableCell>{program.sport}</TableCell>
-                    <TableCell><Chip label={program.level} size="small" variant="outlined" /></TableCell>
+                    <TableCell><Chip label={program.level} size="small" variant="outlined" sx={{ color: '#f8fafc', borderColor: 'rgba(255,255,255,0.2)' }} /></TableCell>
                     <TableCell>
-                      <Box>
-                        <Typography variant="caption" sx={{ fontWeight: 600 }}>{program.enrolled}/{program.maxStudents}</Typography>
-                        <LinearProgress variant="determinate" value={(program.enrolled / program.maxStudents) * 100} sx={{ mt: 0.5, height: 4, borderRadius: 2, bgcolor: '#e2e8f0', '& .MuiLinearProgress-bar': { bgcolor: '#6366f1' } }} />
+                      <Box sx={{ minWidth: 100 }}>
+                        <Typography variant="caption" sx={{ fontWeight: 700, color: '#f8fafc' }}>{program.enrolled}/{program.maxStudents}</Typography>
+                        <LinearProgress variant="determinate" value={(program.enrolled / program.maxStudents) * 100} sx={{ mt: 0.8, height: 6, borderRadius: 3, bgcolor: 'rgba(255,255,255,0.1)', '& .MuiLinearProgress-bar': { bgcolor: '#6366f1', borderRadius: 3 } }} />
                       </Box>
                     </TableCell>
-                    <TableCell sx={{ fontWeight: 600 }}>₹{program.price}</TableCell>
-                    <TableCell>{program.rating.average.toFixed(1)} ⭐</TableCell>
+                    <TableCell sx={{ fontWeight: 800, color: '#10b981' }}>₹{program.price}</TableCell>
+                    <TableCell sx={{ display: 'flex', alignItems: 'center', gap: 0.5 }}>
+                      <StarIcon sx={{ fontSize: 16, color: '#f59e0b' }} />
+                      <Typography variant="body2" sx={{ fontWeight: 700 }}>{program.rating.average.toFixed(1)}</Typography>
+                    </TableCell>
                     <TableCell>
                       <Tooltip title="Edit program">
-                        <Button size="small" startIcon={<EditIcon />} onClick={() => { setCurrentProgram(program); setFormData(program); setOpenDialog(true); }} sx={{ textTransform: 'none', fontWeight: 600, color: '#0f172a', borderRadius: 1.5 }}>Edit</Button>
+                        <Button size="small" startIcon={<EditIcon />} onClick={() => { setCurrentProgram(program); setFormData(program); setOpenDialog(true); }} sx={{ textTransform: 'none', fontWeight: 700, color: '#6366f1', borderRadius: 2, '&:hover': { bgcolor: 'rgba(99, 102, 241, 0.1)' } }}>Edit</Button>
                       </Tooltip>
                     </TableCell>
                   </TableRow>
                 ))}
-                {programs.length === 0 && (<TableRow><TableCell colSpan={7} align="center" sx={{ py: 6, color: '#94a3b8' }}>No programs yet — create your first one</TableCell></TableRow>)}
+                {programs.length === 0 && (<TableRow><TableCell colSpan={7} align="center" sx={{ py: 8, color: '#94a3b8', border: 0 }}>No programs yet — create your first one</TableCell></TableRow>)}
               </TableBody>
             </Table>
           </TableContainer>
         )}
 
         {(tabValue === 1 || tabValue === 2) && (
-          <TableContainer>
+          <TableContainer sx={{ overflowX: 'auto' }}>
             <Table>
               <TableHead>
-                <TableRow sx={{ '& th': { bgcolor: '#f8fafc', fontWeight: 700, fontSize: '0.75rem', textTransform: 'uppercase', letterSpacing: .5, color: '#64748b', borderBottom: '1px solid rgba(0,0,0,0.07)' } }}>
+                <TableRow sx={{ '& th': { bgcolor: 'rgba(255,255,255,0.03)', fontWeight: 800, fontSize: '0.75rem', textTransform: 'uppercase', letterSpacing: 1, color: '#94a3b8', borderBottom: '1px solid rgba(255,255,255,0.1)' } }}>
                   <TableCell>Student</TableCell>
                   <TableCell>Program</TableCell>
                   <TableCell>Start Date</TableCell>
@@ -245,21 +291,27 @@ function CoachDashboard() {
               </TableHead>
               <TableBody>
                 {enrollments.filter(e => tabValue === 1 ? ['active','paused'].includes(e.status) : e.status === 'completed').map((enrollment) => (
-                  <TableRow key={enrollment._id} hover sx={{ '&:last-child td': { border: 0 } }}>
-                    <TableCell sx={{ fontWeight: 600 }}>{enrollment.user?.name}</TableCell>
+                  <TableRow key={enrollment._id} hover sx={{ '&:last-child td': { border: 0 }, '& td': { borderColor: 'rgba(255,255,255,0.05)', color: '#f8fafc' } }}>
+                    <TableCell sx={{ fontWeight: 700 }}>{enrollment.user?.name}</TableCell>
                     <TableCell>{enrollment.program?.title}</TableCell>
                     <TableCell>{new Date(enrollment.startDate).toLocaleDateString()}</TableCell>
                     <TableCell>{enrollment.attendedSessions}/{enrollment.totalSessions}</TableCell>
                     <TableCell>
-                      <Chip label={enrollment.status} color={enrollment.status === 'active' ? 'success' : enrollment.status === 'completed' ? 'primary' : 'warning'} size="small" />
+                      <Chip label={enrollment.status} size="small" sx={{ 
+                        fontWeight: 700,
+                        bgcolor: enrollment.status === 'active' ? 'rgba(16, 185, 129, 0.1)' : 'rgba(255, 255, 255, 0.05)',
+                        color: enrollment.status === 'active' ? '#10b981' : '#94a3b8',
+                        border: '1px solid',
+                        borderColor: enrollment.status === 'active' ? 'rgba(16, 185, 129, 0.2)' : 'rgba(255, 255, 255, 0.1)'
+                      }} />
                     </TableCell>
                     <TableCell>
-                      <Button size="small" startIcon={<AssessmentIcon />} sx={{ textTransform: 'none', fontWeight: 600, color: '#0f172a', borderRadius: 1.5 }}>Track</Button>
+                      <Button size="small" startIcon={<AssessmentIcon />} sx={{ textTransform: 'none', fontWeight: 700, color: '#6366f1', borderRadius: 2, '&:hover': { bgcolor: 'rgba(99, 102, 241, 0.1)' } }}>Track</Button>
                     </TableCell>
                   </TableRow>
                 ))}
                 {enrollments.filter(e => tabValue === 1 ? ['active','paused'].includes(e.status) : e.status === 'completed').length === 0 && (
-                  <TableRow><TableCell colSpan={6} align="center" sx={{ py: 6, color: '#94a3b8' }}>No enrollments found</TableCell></TableRow>
+                  <TableRow><TableCell colSpan={6} align="center" sx={{ py: 8, color: '#94a3b8', border: 0 }}>No enrollments found</TableCell></TableRow>
                 )}
               </TableBody>
             </Table>
@@ -269,16 +321,18 @@ function CoachDashboard() {
         {tabValue === 3 && <NotificationsPanel />}
       </Paper>
 
-      <Dialog open={openDialog} onClose={() => setOpenDialog(false)} maxWidth="md" fullWidth PaperProps={{ sx: { borderRadius: 3 } }}>
-        <DialogTitle sx={{ fontWeight: 700, pb: 1 }}>{currentProgram ? 'Edit Program' : 'New Program'}</DialogTitle>
-        <DialogContent>
-          <Grid container spacing={2} sx={{ mt: 1 }}>
+      <Dialog open={openDialog} onClose={() => setOpenDialog(false)} maxWidth="md" fullWidth PaperProps={{ sx: { borderRadius: 4, bgcolor: '#0f172a', border: '1px solid rgba(255,255,255,0.1)', backgroundImage: 'none' } }}>
+        <DialogTitle sx={{ fontWeight: 900, pb: 2, pt: 4, color: '#f8fafc', px: 4 }}>{currentProgram ? 'Edit Program' : 'New Program'}</DialogTitle>
+        <DialogContent sx={{ px: 4 }}>
+          <Grid container spacing={3} sx={{ mt: 1 }}>
             <Grid item xs={12}>
               <TextField
                 fullWidth
                 label="Program Title"
+                variant="outlined"
                 value={formData.title}
                 onChange={(e) => setFormData({ ...formData, title: e.target.value })}
+                sx={{ '& .MuiOutlinedInput-root': { borderRadius: 2, bgcolor: 'rgba(255,255,255,0.03)' }, '& .MuiInputLabel-root': { color: '#94a3b8' }, '& .MuiOutlinedInput-input': { color: '#f8fafc' } }}
               />
             </Grid>
             <Grid item xs={12}>
@@ -289,6 +343,7 @@ function CoachDashboard() {
                 label="Description"
                 value={formData.description}
                 onChange={(e) => setFormData({ ...formData, description: e.target.value })}
+                sx={{ '& .MuiOutlinedInput-root': { borderRadius: 2, bgcolor: 'rgba(255,255,255,0.03)' }, '& .MuiInputLabel-root': { color: '#94a3b8' }, '& .MuiOutlinedInput-input': { color: '#f8fafc' } }}
               />
             </Grid>
             <Grid item xs={12} md={6}>
@@ -297,6 +352,7 @@ function CoachDashboard() {
                 label="Sport"
                 value={formData.sport}
                 onChange={(e) => setFormData({ ...formData, sport: e.target.value })}
+                sx={{ '& .MuiOutlinedInput-root': { borderRadius: 2, bgcolor: 'rgba(255,255,255,0.03)' }, '& .MuiInputLabel-root': { color: '#94a3b8' }, '& .MuiOutlinedInput-input': { color: '#f8fafc' } }}
               />
             </Grid>
             <Grid item xs={12} md={6}>
@@ -307,6 +363,7 @@ function CoachDashboard() {
                 value={formData.level}
                 onChange={(e) => setFormData({ ...formData, level: e.target.value })}
                 SelectProps={{ native: true }}
+                sx={{ '& .MuiOutlinedInput-root': { borderRadius: 2, bgcolor: 'rgba(255,255,255,0.03)' }, '& .MuiInputLabel-root': { color: '#94a3b8' }, '& .MuiOutlinedInput-input': { color: '#f8fafc' } }}
               >
                 <option value="beginner">Beginner</option>
                 <option value="intermediate">Intermediate</option>
@@ -326,6 +383,7 @@ function CoachDashboard() {
                     duration: { ...formData.duration, weeks: e.target.value },
                   })
                 }
+                sx={{ '& .MuiOutlinedInput-root': { borderRadius: 2, bgcolor: 'rgba(255,255,255,0.03)' }, '& .MuiInputLabel-root': { color: '#94a3b8' }, '& .MuiOutlinedInput-input': { color: '#f8fafc' } }}
               />
             </Grid>
             <Grid item xs={12} md={4}>
@@ -340,6 +398,7 @@ function CoachDashboard() {
                     duration: { ...formData.duration, sessionsPerWeek: e.target.value },
                   })
                 }
+                sx={{ '& .MuiOutlinedInput-root': { borderRadius: 2, bgcolor: 'rgba(255,255,255,0.03)' }, '& .MuiInputLabel-root': { color: '#94a3b8' }, '& .MuiOutlinedInput-input': { color: '#f8fafc' } }}
               />
             </Grid>
             <Grid item xs={12} md={4}>
@@ -354,15 +413,17 @@ function CoachDashboard() {
                     duration: { ...formData.duration, hoursPerSession: e.target.value },
                   })
                 }
+                sx={{ '& .MuiOutlinedInput-root': { borderRadius: 2, bgcolor: 'rgba(255,255,255,0.03)' }, '& .MuiInputLabel-root': { color: '#94a3b8' }, '& .MuiOutlinedInput-input': { color: '#f8fafc' } }}
               />
             </Grid>
             <Grid item xs={12} md={6}>
               <TextField
                 fullWidth
                 type="number"
-                label="Price ($)"
+                label="Price (₹)"
                 value={formData.price}
                 onChange={(e) => setFormData({ ...formData, price: e.target.value })}
+                sx={{ '& .MuiOutlinedInput-root': { borderRadius: 2, bgcolor: 'rgba(255,255,255,0.03)' }, '& .MuiInputLabel-root': { color: '#94a3b8' }, '& .MuiOutlinedInput-input': { color: '#f8fafc' } }}
               />
             </Grid>
             <Grid item xs={12} md={6}>
@@ -372,6 +433,7 @@ function CoachDashboard() {
                 label="Max Students"
                 value={formData.maxStudents}
                 onChange={(e) => setFormData({ ...formData, maxStudents: e.target.value })}
+                sx={{ '& .MuiOutlinedInput-root': { borderRadius: 2, bgcolor: 'rgba(255,255,255,0.03)' }, '& .MuiInputLabel-root': { color: '#94a3b8' }, '& .MuiOutlinedInput-input': { color: '#f8fafc' } }}
               />
             </Grid>
             <Grid item xs={12}>
@@ -380,14 +442,15 @@ function CoachDashboard() {
                 label="Venue"
                 value={formData.venue}
                 onChange={(e) => setFormData({ ...formData, venue: e.target.value })}
+                sx={{ '& .MuiOutlinedInput-root': { borderRadius: 2, bgcolor: 'rgba(255,255,255,0.03)' }, '& .MuiInputLabel-root': { color: '#94a3b8' }, '& .MuiOutlinedInput-input': { color: '#f8fafc' } }}
               />
             </Grid>
           </Grid>
         </DialogContent>
-        <DialogActions sx={{ px: 3, pb: 3 }}>
-          <Button onClick={() => setOpenDialog(false)} sx={{ textTransform: 'none', color: '#64748b' }}>Cancel</Button>
-          <Button variant="contained" onClick={handleSaveProgram} sx={{ bgcolor: '#0f172a', textTransform: 'none', fontWeight: 700, px: 3, borderRadius: 2, '&:hover': { bgcolor: '#1e293b' } }}>
-            {currentProgram ? 'Update' : 'Create'}
+        <DialogActions sx={{ px: 4, pb: 4, pt: 2 }}>
+          <Button onClick={() => setOpenDialog(false)} sx={{ textTransform: 'none', color: '#94a3b8', fontWeight: 700 }}>Cancel</Button>
+          <Button variant="contained" onClick={handleSaveProgram} sx={{ bgcolor: '#6366f1', color: 'white', textTransform: 'none', fontWeight: 800, px: 4, py: 1.2, borderRadius: 2.5, '&:hover': { bgcolor: '#4f46e5' } }}>
+            {currentProgram ? 'Update Program' : 'Create Program'}
           </Button>
         </DialogActions>
       </Dialog>

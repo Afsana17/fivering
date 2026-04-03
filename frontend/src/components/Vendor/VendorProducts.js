@@ -1281,44 +1281,138 @@ const VendorProducts = () => {
         </form>
       </Dialog>
 
-      <Dialog open={openDialog && tabValue === 1} onClose={handleCloseDialog} maxWidth="md" fullWidth>
-        <DialogTitle>{editingItem ? 'Edit Menu Item' : 'Add New Menu Item'}</DialogTitle>
+      <Dialog
+        open={openDialog && tabValue === 1}
+        onClose={handleCloseDialog}
+        maxWidth="md"
+        fullWidth
+        PaperProps={{
+          sx: {
+            borderRadius: 5,
+            background: 'rgba(12, 18, 30, 0.96)',
+            border: '1px solid rgba(148, 163, 184, 0.14)',
+            boxShadow: '0 18px 48px rgba(0,0,0,0.45)',
+            backdropFilter: 'blur(14px)'
+          }
+        }}
+      >
+        <DialogTitle sx={{ pb: 1.5, borderBottom: '1px solid rgba(255,255,255,0.06)' }}>
+          <Typography variant="h6" fontWeight={800} sx={{ color: '#F8FAFC' }}>
+            {editingItem ? 'Edit Menu Item' : 'Add New Menu Item'}
+          </Typography>
+          <Typography variant="body2" sx={{ color: '#94A3B8' }}>
+            {editingItem ? 'Update menu details and availability.' : 'Create a new menu item for your kitchen.'}
+          </Typography>
+        </DialogTitle>
         <form onSubmit={handleMenuSubmit}>
-          <DialogContent>
+          <DialogContent
+            sx={{
+              pt: 2,
+              pb: 3,
+              '& .MuiInputLabel-root': { color: '#94A3B8' },
+              '& .MuiInputBase-input': { color: '#E2E8F0' },
+              '& .MuiOutlinedInput-root': {
+                borderRadius: 3,
+                bgcolor: 'rgba(15, 23, 42, 0.65)',
+                '& fieldset': { borderColor: 'rgba(148, 163, 184, 0.18)' },
+                '&:hover fieldset': { borderColor: 'rgba(148, 163, 184, 0.35)' },
+                '&.Mui-focused fieldset': { borderColor: '#3B82F6' }
+              }
+            }}
+          >
             {error && <Alert severity="error" sx={{ mb: 2 }}>{error}</Alert>}
             {success && <Alert severity="success" sx={{ mb: 2 }}>{success}</Alert>}
-            <Grid container spacing={2}>
-              <Grid item xs={12}>
-                <TextField fullWidth label="Item Name" name="name" value={menuFormData.name} onChange={handleMenuChange} required />
+            <Grid container spacing={2.5}>
+              <Grid item xs={12} sm={7}>
+                <TextField
+                  fullWidth
+                  label="Item Name"
+                  name="name"
+                  value={menuFormData.name}
+                  onChange={handleMenuChange}
+                  required
+                  size="small"
+                />
               </Grid>
-              <Grid item xs={12}>
-                <TextField fullWidth label="Description" name="description" value={menuFormData.description} onChange={handleMenuChange} multiline rows={3} />
-              </Grid>
-              <Grid item xs={6}>
-                <TextField fullWidth select label="Category" name="category" value={menuFormData.category} onChange={handleMenuChange} required>
+              <Grid item xs={12} sm={5}>
+                <TextField
+                  fullWidth
+                  select
+                  label="Category"
+                  name="category"
+                  value={menuFormData.category}
+                  onChange={handleMenuChange}
+                  required
+                  size="small"
+                >
                   {menuCategories.map((cat) => <MenuItem key={cat} value={cat}>{cat.charAt(0).toUpperCase() + cat.slice(1)}</MenuItem>)}
                 </TextField>
               </Grid>
-              <Grid item xs={6}>
-                <TextField fullWidth label="Price" name="price" type="number" value={menuFormData.price} onChange={handleMenuChange} required inputProps={{ step: '0.01', min: '0' }} />
-              </Grid>
-              <Grid item xs={6}>
-                <TextField fullWidth label="Preparation Time (minutes)" name="preparationTime" type="number" value={menuFormData.preparationTime} onChange={handleMenuChange} inputProps={{ min: '0' }} />
-              </Grid>
-              <Grid item xs={6}>
-                <TextField fullWidth label="Allergens (comma separated)" name="allergens" value={menuFormData.allergens} onChange={handleMenuChange} placeholder="e.g., nuts, dairy, gluten" />
-              </Grid>
               <Grid item xs={12}>
-                <Typography variant="subtitle2" sx={{ mb: 1 }}>Dietary Options</Typography>
-                <Box sx={{ display: 'flex', gap: 2 }}>
+                <TextField
+                  fullWidth
+                  label="Description"
+                  name="description"
+                  value={menuFormData.description}
+                  onChange={handleMenuChange}
+                  multiline
+                  rows={3}
+                  size="small"
+                />
+              </Grid>
+              <Grid item xs={6} sm={3}>
+                <TextField
+                  fullWidth
+                  label="Price (INR)"
+                  name="price"
+                  type="number"
+                  value={menuFormData.price}
+                  onChange={handleMenuChange}
+                  required
+                  size="small"
+                  inputProps={{ step: '0.01', min: '0' }}
+                />
+              </Grid>
+              <Grid item xs={6} sm={3}>
+                <TextField
+                  fullWidth
+                  label="Prep Time (min)"
+                  name="preparationTime"
+                  type="number"
+                  value={menuFormData.preparationTime}
+                  onChange={handleMenuChange}
+                  size="small"
+                  inputProps={{ min: '0' }}
+                />
+              </Grid>
+              <Grid item xs={12} sm={6}>
+                <TextField
+                  fullWidth
+                  label="Allergens"
+                  name="allergens"
+                  value={menuFormData.allergens}
+                  onChange={handleMenuChange}
+                  placeholder="e.g., nuts, dairy, gluten"
+                  size="small"
+                />
+              </Grid>
+
+              <Grid item xs={12}>
+                <Typography variant="subtitle2" sx={{ mb: 1, color: '#94A3B8', letterSpacing: 0.5 }}>
+                  Dietary Flags & Availability
+                </Typography>
+                <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 2, '& .MuiFormControlLabel-label': { color: '#CBD5E1' } }}>
                   <FormControlLabel control={<Switch checked={menuFormData.isVegetarian} onChange={handleMenuChange} name="isVegetarian" />} label="Vegetarian" />
                   <FormControlLabel control={<Switch checked={menuFormData.isVegan} onChange={handleMenuChange} name="isVegan" />} label="Vegan" />
                   <FormControlLabel control={<Switch checked={menuFormData.isGlutenFree} onChange={handleMenuChange} name="isGlutenFree" />} label="Gluten Free" />
                   <FormControlLabel control={<Switch checked={menuFormData.isAvailable} onChange={handleMenuChange} name="isAvailable" />} label="Available" />
                 </Box>
               </Grid>
+
               <Grid item xs={12}>
-                <Typography variant="subtitle2" sx={{ mb: 1 }}>Nutrition Information (optional)</Typography>
+                <Typography variant="subtitle2" sx={{ mb: 1, color: '#94A3B8', letterSpacing: 0.5 }}>
+                  Nutrition (optional)
+                </Typography>
               </Grid>
               <Grid item xs={6} sm={2.4}>
                 <TextField fullWidth label="Calories" name="nutrition.calories" type="number" value={menuFormData.nutrition.calories} onChange={handleMenuChange} size="small" />
@@ -1337,9 +1431,13 @@ const VendorProducts = () => {
               </Grid>
             </Grid>
           </DialogContent>
-          <DialogActions>
-            <Button onClick={handleCloseDialog}>Cancel</Button>
-            <Button type="submit" variant="contained">{editingItem ? 'Update' : 'Create'}</Button>
+          <DialogActions sx={{ px: 3, pb: 3, pt: 2, borderTop: '1px solid rgba(255,255,255,0.06)' }}>
+            <Button onClick={handleCloseDialog} size="large" sx={{ color: '#94A3B8' }}>
+              Cancel
+            </Button>
+            <Button type="submit" variant="contained" size="large" sx={{ minWidth: 160, borderRadius: 3 }}>
+              {editingItem ? 'Update Item' : 'Create Item'}
+            </Button>
           </DialogActions>
         </form>
       </Dialog>

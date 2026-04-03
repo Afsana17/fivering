@@ -1,5 +1,23 @@
 // Role-based authorization middleware
 
+const normalizeRole = (role) => (role || '').toString().trim().toLowerCase();
+
+const expandAllowedRoles = (allowedRoles) => {
+  const expanded = new Set();
+  allowedRoles.forEach((role) => {
+    const normalized = normalizeRole(role);
+    if (!normalized) {
+      return;
+    }
+    expanded.add(normalized);
+    // Coaches can create/manage events when routes require event organizers.
+    if (normalized === 'event_organizer') {
+      expanded.add('coach');
+    }
+  });
+  return expanded;
+};
+
 const checkRole = (...allowedRoles) => {
   return (req, res, next) => {
     if (!req.user) {
@@ -9,7 +27,10 @@ const checkRole = (...allowedRoles) => {
       });
     }
 
-    if (!allowedRoles.includes(req.user.role)) {
+    const allowed = expandAllowedRoles(allowedRoles);
+    const userRole = normalizeRole(req.user.role);
+
+    if (!allowed.has(userRole)) {
       return res.status(403).json({
         success: false,
         message: `Access denied. Required role: ${allowedRoles.join(' or ')}`,

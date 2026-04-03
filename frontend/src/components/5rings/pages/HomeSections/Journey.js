@@ -10,14 +10,14 @@ const milestones = [
 
 const Journey = () => {
   return (
-    <Box sx={{ py: { xs: 12, md: 16 }, position: 'relative', bgcolor: '#0B1120' }}>
+    <Box sx={{ bgcolor: '#0B1120', py: 15, position: 'relative' }}>
       <Container maxWidth="lg">
         <Box sx={{ textAlign: 'center', mb: 10 }}>
-          <Typography variant="h2" fontWeight={900} sx={{ color: '#F8FAFC', mb: 2 }}>
-            Our <span style={{ color: '#F59E0B' }}>Journey</span>
+          <Typography variant="h2" className="text-gradient" sx={{ fontWeight: 900, mb: 2 }}>
+            Our Journey
           </Typography>
-          <Typography variant="h6" color="#94A3B8" sx={{ maxWidth: 700, mx: 'auto' }}>
-            From a vision to a multi-sports empire, discover the milestones that shaped 5RINGS.
+          <Typography variant="h6" sx={{ color: '#94A3B8', maxWidth: 600, mx: 'auto', fontWeight: 500 }}>
+            The milestones that defined our growth from a local academy to a premier multi-sports organization.
           </Typography>
         </Box>
 
@@ -28,16 +28,16 @@ const Journey = () => {
           }} />
 
           <Stack spacing={8}>
-            {milestones.map((milestone, index) => (
-              <Box key={milestone.year} sx={{
+            {milestones.map((step, i) => (
+              <Box key={step.year} sx={{
                 position: 'relative', display: 'flex', gap: 4, alignItems: 'center',
-                flexDirection: { xs: 'column', md: index % 2 === 0 ? 'row' : 'row-reverse' }
+                flexDirection: { xs: 'column', md: i % 2 === 0 ? 'row' : 'row-reverse' }
               }}>
-                <Box sx={{ flex: 1, textAlign: { xs: 'center', md: index % 2 === 0 ? 'right' : 'left' } }}>
-                  <Box className="glass-panel" sx={{ p: 4, borderRadius: 4, display: 'inline-block', maxWidth: 500, width: '100%', textAlign: 'left' }}>
-                    <Typography variant="h4" fontWeight={800} color="#3B82F6" sx={{ mb: 1 }}>{milestone.year}</Typography>
-                    <Typography variant="h5" fontWeight={700} color="#F8FAFC" sx={{ mb: 2 }}>{milestone.title}</Typography>
-                    <Typography variant="body1" color="#94A3B8">{milestone.description}</Typography>
+                <Box sx={{ flex: 1, width: '100%' }}>
+                  <Box className="glass-panel" sx={{ p: 4, borderRadius: 4, ml: { md: i % 2 === 0 ? 0 : 4 }, mr: { md: i % 2 === 0 ? 4 : 0 }, textAlign: i % 2 === 0 ? 'right' : 'left', transition: 'all 0.3s ease', '&:hover': { transform: 'translateY(-5px)', borderColor: '#3B82F6' } }}>
+                    <Typography variant="h4" sx={{ fontWeight: 900, color: '#3B82F6', mb: 1 }}>{step.year}</Typography>
+                    <Typography variant="h5" sx={{ fontWeight: 800, color: '#F8FAFC', mb: 2 }}>{step.title}</Typography>
+                    <Typography variant="body1" sx={{ color: '#94A3B8', lineHeight: 1.8 }}>{step.description}</Typography>
                   </Box>
                 </Box>
                 <Box sx={{ display: { xs: 'none', md: 'flex' }, alignItems: 'center', justifyContent: 'center', zIndex: 10 }}>

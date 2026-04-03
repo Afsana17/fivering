@@ -176,28 +176,59 @@ function AdminDashboard() {
   return (
     <Container maxWidth="lg" sx={{ mt: 3, mb: 4 }}>
       {/* Hero Header */}
-      <Card elevation={0} sx={{ mb: 4, background: 'linear-gradient(135deg, #0f172a 0%, #1e293b 60%, #0f172a 100%)', color: 'white', borderRadius: 3, overflow: 'hidden', position: 'relative' }}>
-        <CardContent sx={{ p: { xs: 3, md: 4 } }}>
-          <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 2 }}>
-            <Box sx={{ display: 'flex', alignItems: 'center', gap: 2 }}>
-              <Avatar sx={{ width: 52, height: 52, bgcolor: 'rgba(255,255,255,0.12)', fontSize: 26 }}>⚙️</Avatar>
+      <Card elevation={0} sx={{ 
+        mb: 4, 
+        background: 'linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%)', 
+        color: 'white', 
+        borderRadius: 4, 
+        overflow: 'hidden', 
+        position: 'relative',
+        border: '1px solid rgba(255,255,255,0.08)',
+        boxShadow: '0 8px 32px rgba(0,0,0,0.3)'
+      }}>
+        <CardContent sx={{ p: { xs: 3, md: 5 }, position: 'relative', zIndex: 2 }}>
+          <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 3 }}>
+            <Box sx={{ display: 'flex', alignItems: 'center', gap: 3 }}>
+              <Avatar sx={{ 
+                width: 64, 
+                height: 64, 
+                bgcolor: 'rgba(255,255,255,0.1)', 
+                fontSize: 32,
+                border: '2px solid rgba(255,255,255,0.2)' 
+              }}>⚙️</Avatar>
               <Box>
-                <Typography variant="h5" sx={{ fontWeight: 800, lineHeight: 1.2 }}>Admin Dashboard</Typography>
-                <Typography variant="body2" sx={{ opacity: 0.65, mt: 0.5 }}>Manage users · Monitor events · Control the platform</Typography>
+                <Typography variant="h3" className="text-gradient" sx={{ fontWeight: 900, mb: 0.5 }}>
+                  Admin Dashboard
+                </Typography>
+                <Typography variant="body1" sx={{ opacity: 0.7, maxWidth: 450 }}>
+                  Manage users • Monitor events • Control the platform
+                </Typography>
               </Box>
             </Box>
             <Button
               variant="contained"
               startIcon={<PersonAddIcon />}
               onClick={() => setOpenCreateUser(true)}
-              sx={{ bgcolor: 'white', color: '#0f172a', fontWeight: 700, textTransform: 'none', px: 3, py: 1.2, borderRadius: 2, boxShadow: 'none', '&:hover': { bgcolor: 'rgba(255,255,255,0.9)' } }}
+              sx={{ 
+                bgcolor: 'white', 
+                color: '#0f172a', 
+                fontWeight: 800, 
+                textTransform: 'none', 
+                px: 4, 
+                py: 1.5, 
+                borderRadius: 2.5, 
+                boxShadow: '0 4px 14px rgba(255,255,255,0.2)', 
+                '&:hover': { bgcolor: 'rgba(255,255,255,0.9)', transform: 'translateY(-2px)' },
+                transition: 'all 0.2s'
+              }}
             >
               Create Special User
             </Button>
           </Box>
         </CardContent>
-        <Box sx={{ position: 'absolute', top: -40, right: -40, width: 180, height: 180, borderRadius: '50%', bgcolor: 'rgba(255,255,255,0.04)', pointerEvents: 'none' }} />
-        <Box sx={{ position: 'absolute', bottom: -60, right: 80, width: 120, height: 120, borderRadius: '50%', bgcolor: 'rgba(255,255,255,0.03)', pointerEvents: 'none' }} />
+        {/* Decorative elements */}
+        <Box sx={{ position: 'absolute', top: -60, right: -60, width: 240, height: 240, borderRadius: '50%', background: 'radial-gradient(circle, rgba(59, 130, 246, 0.15) 0%, transparent 70%)', pointerEvents: 'none' }} />
+        <Box sx={{ position: 'absolute', bottom: -80, right: 120, width: 180, height: 180, borderRadius: '50%', background: 'radial-gradient(circle, rgba(16, 185, 129, 0.1) 0%, transparent 70%)', pointerEvents: 'none' }} />
       </Card>
 
       {/* Stats */}
@@ -209,38 +240,40 @@ function AdminDashboard() {
           { label: 'Pending Approvals', value: stats.pendingApprovals || 0, icon: <PeopleIcon sx={{ fontSize: 22 }} />,        color: '#F59E0B' },
         ].map((stat) => (
           <Grid item xs={6} md={3} key={stat.label}>
-            <Card className="glass-panel" elevation={0} sx={{ borderRadius: 3, border: '1px solid', borderColor: 'rgba(255,255,255,0.1)', background: 'rgba(15, 23, 42, 0.6)', backdropFilter: 'blur(16px)', transition: 'box-shadow .2s, transform .2s', '&:hover': { transform: 'translateY(-4px)', boxShadow: '0 8px 24px rgba(0,0,0,0.3)', borderColor: 'rgba(255,255,255,0.2)' } }}>
-              <CardContent sx={{ p: 2.5 }}>
-                <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', mb: 1.5 }}>
-                  <Typography variant="caption" sx={{ fontWeight: 600, color: '#94A3B8', textTransform: 'uppercase', letterSpacing: .5 }}>{stat.label}</Typography>
-                  <Box sx={{ width: 36, height: 36, borderRadius: 2, bgcolor: `rgba(255,255,255,0.05)`, display: 'flex', alignItems: 'center', justifyContent: 'center', color: stat.color }}>{stat.icon}</Box>
+            <Card className="glass-panel" elevation={0} sx={{ borderRadius: 4 }}>
+              <CardContent sx={{ p: 3 }}>
+                <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', mb: 2 }}>
+                  <Typography variant="caption" sx={{ fontWeight: 700, color: '#94a3b8', textTransform: 'uppercase', letterSpacing: 1.5 }}>{stat.label}</Typography>
+                  <Box sx={{ width: 44, height: 44, borderRadius: 2.5, bgcolor: `rgba(255,255,255,0.05)`, display: 'flex', alignItems: 'center', justifyContent: 'center', color: stat.color, border: '1px solid rgba(255,255,255,0.1)' }}>{stat.icon}</Box>
                 </Box>
-                <Typography variant="h4" sx={{ fontWeight: 800, color: '#F8FAFC' }}>{stat.value}</Typography>
+                <Typography variant="h3" sx={{ fontWeight: 900, color: '#f8fafc' }}>{stat.value}</Typography>
               </CardContent>
             </Card>
           </Grid>
         ))}
       </Grid>
 
-      <Paper className="glass-panel" elevation={0} sx={{ width: '100%', mb: 2, borderRadius: 3, border: '1px solid', borderColor: 'rgba(255,255,255,0.1)', background: 'rgba(15, 23, 42, 0.6)', backdropFilter: 'blur(16px)', boxShadow: '0 4px 12px rgba(0, 0, 0, 0.2)' }}>
+      <Paper className="glass-panel" elevation={0} sx={{ width: '100%', mb: 4, borderRadius: 4, overflow: 'hidden', bgcolor: 'transparent' }}>
         <Tabs
           value={tabValue}
           onChange={(e, newValue) => setTabValue(newValue)}
           sx={{
-            borderBottom: 1,
-            borderColor: 'rgba(255,255,255,0.1)',
+            px: 2,
+            borderBottom: '1px solid rgba(255,255,255,0.1)',
             '& .MuiTab-root': {
               textTransform: 'none',
-              fontWeight: 600,
+              fontWeight: 700,
               color: '#94A3B8',
+              minHeight: 64,
+              fontSize: '0.95rem',
               '&.Mui-selected': {
                 color: '#60A5FA',
               },
             },
             '& .MuiTabs-indicator': {
               bgcolor: '#60A5FA',
-              height: 2.5,
-              borderRadius: 2,
+              height: 3,
+              borderRadius: '3px 3px 0 0',
             },
           }}
         >
@@ -263,10 +296,10 @@ function AdminDashboard() {
         </Tabs>
 
         {tabValue === 0 && (
-          <TableContainer>
+          <TableContainer sx={{ overflowX: 'auto' }}>
             <Table>
               <TableHead>
-                <TableRow sx={{ '& th': { bgcolor: 'rgba(255,255,255,0.03)', fontWeight: 700, fontSize: '0.75rem', textTransform: 'uppercase', letterSpacing: .5, color: '#94A3B8', borderBottom: '1px solid rgba(255,255,255,0.1)' } }}>
+                <TableRow sx={{ '& th': { bgcolor: 'rgba(255,255,255,0.03)', fontWeight: 800, fontSize: '0.75rem', textTransform: 'uppercase', letterSpacing: 1, color: '#94A3B8', borderBottom: '1px solid rgba(255,255,255,0.1)' } }}>
                   <TableCell>Name</TableCell>
                   <TableCell>Email</TableCell>
                   <TableCell>Role</TableCell>
@@ -296,10 +329,10 @@ function AdminDashboard() {
         )}
 
         {tabValue >= 1 && tabValue <= 4 && (
-          <TableContainer>
+          <TableContainer sx={{ overflowX: 'auto' }}>
             <Table>
               <TableHead>
-                <TableRow sx={{ '& th': { bgcolor: 'rgba(255,255,255,0.03)', fontWeight: 700, fontSize: '0.75rem', textTransform: 'uppercase', letterSpacing: .5, color: '#94A3B8', borderBottom: '1px solid rgba(255,255,255,0.1)' } }}>
+                <TableRow sx={{ '& th': { bgcolor: 'rgba(255,255,255,0.03)', fontWeight: 800, fontSize: '0.75rem', textTransform: 'uppercase', letterSpacing: 1, color: '#94A3B8', borderBottom: '1px solid rgba(255,255,255,0.1)' } }}>
                   <TableCell>Name</TableCell>
                   <TableCell>Email</TableCell>
                   <TableCell>Role</TableCell>
@@ -334,10 +367,10 @@ function AdminDashboard() {
         )}
 
         {tabValue === 5 && (
-          <TableContainer>
+          <TableContainer sx={{ overflowX: 'auto' }}>
             <Table>
               <TableHead>
-                <TableRow sx={{ '& th': { bgcolor: 'rgba(255,255,255,0.03)', fontWeight: 700, fontSize: '0.75rem', textTransform: 'uppercase', letterSpacing: .5, color: '#94A3B8', borderBottom: '1px solid rgba(255,255,255,0.1)' } }}>
+                <TableRow sx={{ '& th': { bgcolor: 'rgba(255,255,255,0.03)', fontWeight: 800, fontSize: '0.75rem', textTransform: 'uppercase', letterSpacing: 1, color: '#94A3B8', borderBottom: '1px solid rgba(255,255,255,0.1)' } }}>
                   <TableCell>Title</TableCell>
                   <TableCell>Sport</TableCell>
                   <TableCell>Type</TableCell>

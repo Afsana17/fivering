@@ -83,10 +83,24 @@ const ResetPassword = () => {
   const inputSx = {
     mb: 2,
     '& .MuiOutlinedInput-root': {
-      transition: 'all 0.3s ease',
-      '&:hover': { transform: 'translateY(-2px)', boxShadow: '0 4px 12px rgba(30,64,175,0.15)' },
-      '&.Mui-focused': { transform: 'translateY(-2px)', boxShadow: '0 4px 12px rgba(30,64,175,0.25)' },
+      backgroundColor: 'rgba(15, 23, 42, 0.9)',
+      borderRadius: 2.5,
+      border: '1px solid rgba(148,163,184,0.25)',
+      transition: 'all 0.25s ease',
+      '&:hover': {
+        transform: 'translateY(-2px)',
+        boxShadow: '0 8px 18px rgba(2,6,23,0.45)',
+        borderColor: 'rgba(96,165,250,0.6)'
+      },
+      '&.Mui-focused': {
+        transform: 'translateY(-2px)',
+        boxShadow: '0 12px 22px rgba(2,6,23,0.55)',
+        borderColor: '#60A5FA'
+      },
     },
+    '& .MuiInputBase-input': { color: '#E2E8F0' },
+    '& .MuiInputLabel-root': { color: '#94A3B8', fontWeight: 600 },
+    '& .MuiOutlinedInput-notchedOutline': { border: 'none' },
   };
 
   return (
@@ -96,27 +110,27 @@ const ResetPassword = () => {
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        background: 'linear-gradient(135deg, #EFF6FF 0%, #DBEAFE 50%, #BFDBFE 100%)',
+        background: 'radial-gradient(circle at 15% 20%, rgba(59,130,246,0.12), transparent 45%), radial-gradient(circle at 85% 20%, rgba(14,165,233,0.08), transparent 40%), linear-gradient(180deg, #0b1120 0%, #0f172a 60%, #0b1120 100%)',
         position: 'relative',
         overflow: 'hidden',
         '&::before': {
           content: '""',
           position: 'absolute',
-          top: '-10%',
-          right: '-5%',
-          width: '600px',
-          height: '600px',
-          background: 'radial-gradient(circle, rgba(59,130,246,0.15) 0%, transparent 70%)',
+          top: '-15%',
+          right: '-10%',
+          width: '520px',
+          height: '520px',
+          background: 'radial-gradient(circle, rgba(59,130,246,0.2) 0%, transparent 70%)',
           borderRadius: '50%',
         },
         '&::after': {
           content: '""',
           position: 'absolute',
-          bottom: '-10%',
-          left: '-5%',
-          width: '500px',
-          height: '500px',
-          background: 'radial-gradient(circle, rgba(30,64,175,0.1) 0%, transparent 70%)',
+          bottom: '-15%',
+          left: '-8%',
+          width: '440px',
+          height: '440px',
+          background: 'radial-gradient(circle, rgba(34,197,94,0.15) 0%, transparent 70%)',
           borderRadius: '50%',
         },
       }}
@@ -127,19 +141,19 @@ const ResetPassword = () => {
             elevation={0}
             sx={{
               borderRadius: 4,
-              border: '1px solid #E2E8F0',
-              boxShadow: '0 20px 25px -5px rgba(0,0,0,0.1), 0 10px 10px -5px rgba(0,0,0,0.04)',
-              background: 'linear-gradient(145deg, #ffffff 0%, #f8fafc 100%)',
+              border: '1px solid rgba(148,163,184,0.2)',
+              boxShadow: '0 30px 60px rgba(2,6,23,0.55)',
+              background: 'linear-gradient(145deg, rgba(15,23,42,0.95) 0%, rgba(2,6,23,0.95) 100%)',
               position: 'relative',
+              overflow: 'hidden',
               '&::before': {
                 content: '""',
                 position: 'absolute',
                 top: 0,
                 left: 0,
                 right: 0,
-                height: '4px',
-                background: 'linear-gradient(90deg, #1E40AF, #3B82F6, #1E40AF)',
-                borderRadius: '16px 16px 0 0',
+                height: '3px',
+                background: 'linear-gradient(90deg, #60A5FA, #22D3EE, #60A5FA)',
               },
             }}
           >
@@ -160,10 +174,10 @@ const ResetPassword = () => {
                         },
                       }}
                     />
-                    <Typography variant="h4" sx={{ fontWeight: 800, mb: 1 }}>
+                    <Typography variant="h4" sx={{ fontWeight: 800, mb: 1, color: '#E2E8F0' }}>
                       Password Reset!
                     </Typography>
-                    <Typography variant="body1" color="text.secondary" sx={{ mb: 3 }}>
+                    <Typography variant="body1" sx={{ color: '#94A3B8', mb: 3 }}>
                       Your password has been updated. Redirecting to sign in…
                     </Typography>
                     <LinearProgress
@@ -187,7 +201,7 @@ const ResetPassword = () => {
                           width: 80,
                           height: 80,
                           borderRadius: '50%',
-                          background: 'linear-gradient(135deg, #1E40AF 0%, #3B82F6 100%)',
+                          background: 'linear-gradient(135deg, #2563EB 0%, #38BDF8 100%)',
                           display: 'flex',
                           alignItems: 'center',
                           justifyContent: 'center',
@@ -201,23 +215,20 @@ const ResetPassword = () => {
                         variant="h4"
                         sx={{
                           fontWeight: 900,
-                          background: 'linear-gradient(135deg, #1E40AF 0%, #3B82F6 100%)',
-                          backgroundClip: 'text',
-                          WebkitBackgroundClip: 'text',
-                          WebkitTextFillColor: 'transparent',
+                          color: '#F8FAFC',
                           mb: 1,
                         }}
                       >
                         Reset Password
                       </Typography>
-                      <Typography variant="body1" color="text.secondary">
+                      <Typography variant="body1" sx={{ color: '#94A3B8' }}>
                         Enter the code from your email and your new password.
                       </Typography>
                     </Box>
                   </Zoom>
 
                   {error && (
-                    <Alert severity="error" sx={{ mb: 3, borderRadius: 2 }}>
+                    <Alert severity="error" sx={{ mb: 3, borderRadius: 2, bgcolor: 'rgba(239,68,68,0.12)', color: '#FCA5A5' }}>
                       {error}
                     </Alert>
                   )}
@@ -236,10 +247,11 @@ const ResetPassword = () => {
                       InputProps={{
                         startAdornment: (
                           <InputAdornment position="start">
-                            <Email sx={{ color: 'primary.main' }} />
+                            <Email sx={{ color: '#60A5FA' }} />
                           </InputAdornment>
                         ),
                       }}
+                      InputLabelProps={{ shrink: true }}
                       sx={inputSx}
                     />
 
@@ -276,12 +288,12 @@ const ResetPassword = () => {
                       InputProps={{
                         startAdornment: (
                           <InputAdornment position="start">
-                            <Lock sx={{ color: 'primary.main' }} />
+                            <Lock sx={{ color: '#60A5FA' }} />
                           </InputAdornment>
                         ),
                         endAdornment: (
                           <InputAdornment position="end">
-                            <IconButton onClick={() => setShowPassword(!showPassword)} edge="end">
+                            <IconButton onClick={() => setShowPassword(!showPassword)} edge="end" sx={{ color: '#94A3B8' }}>
                               {showPassword ? <VisibilityOff /> : <Visibility />}
                             </IconButton>
                           </InputAdornment>
@@ -305,18 +317,18 @@ const ResetPassword = () => {
                       InputProps={{
                         startAdornment: (
                           <InputAdornment position="start">
-                            <Lock sx={{ color: 'primary.main' }} />
+                            <Lock sx={{ color: '#60A5FA' }} />
                           </InputAdornment>
                         ),
                         endAdornment: (
                           <InputAdornment position="end">
-                            <IconButton onClick={() => setShowConfirm(!showConfirm)} edge="end">
+                            <IconButton onClick={() => setShowConfirm(!showConfirm)} edge="end" sx={{ color: '#94A3B8' }}>
                               {showConfirm ? <VisibilityOff /> : <Visibility />}
                             </IconButton>
                           </InputAdornment>
                         ),
                       }}
-                      sx={{ mb: 3 }}
+                      sx={{ ...inputSx, mb: 3 }}
                     />
 
                     <Button
@@ -332,13 +344,13 @@ const ResetPassword = () => {
                         textTransform: 'none',
                         fontWeight: 700,
                         borderRadius: 2,
-                        background: 'linear-gradient(135deg, #1E40AF 0%, #3B82F6 100%)',
+                        background: 'linear-gradient(135deg, #2563EB 0%, #38BDF8 100%)',
                         '&:hover': {
-                          background: 'linear-gradient(135deg, #1E3A8A 0%, #2563EB 100%)',
+                          background: 'linear-gradient(135deg, #1D4ED8 0%, #0EA5E9 100%)',
                           transform: 'translateY(-2px)',
-                          boxShadow: '0 8px 25px rgba(30,64,175,0.3)',
+                          boxShadow: '0 12px 28px rgba(37,99,235,0.45)',
                         },
-                        '&.Mui-disabled': { background: 'rgba(30,64,175,0.6)' },
+                        '&.Mui-disabled': { background: 'rgba(59,130,246,0.4)' },
                         transition: 'all 0.3s cubic-bezier(0.4,0,0.2,1)',
                       }}
                     >
@@ -360,11 +372,11 @@ const ResetPassword = () => {
                           display: 'inline-flex',
                           alignItems: 'center',
                           gap: 0.5,
-                          color: 'text.secondary',
+                          color: '#94A3B8',
                           fontWeight: 600,
                           textDecoration: 'none',
                           fontSize: '0.9rem',
-                          '&:hover': { color: 'primary.main' },
+                          '&:hover': { color: '#60A5FA' },
                           transition: 'color 0.2s',
                         }}
                       >

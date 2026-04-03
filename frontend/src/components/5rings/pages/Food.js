@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { useLocation } from 'react-router-dom';
 import {
   Box, Container, Typography, Grid, Button, Chip,
   TextField, InputAdornment, Alert, Dialog, DialogContent,
@@ -24,7 +25,7 @@ const DIET_OPTIONS = [
   { key: 'vegan',      label: 'Vegan' },
   { key: 'glutenFree', label: 'Gluten-Free' },
 ];
-const PLACEHOLDER_BG = '#f1f5f9';
+const PLACEHOLDER_BG = 'rgba(255, 255, 255, 0.03)';
 
 /* ── Loading skeleton card ────────────────────────────────────────────────── */
 const CardSkeleton = () => (
@@ -44,6 +45,7 @@ const CardSkeleton = () => (
 
 /* ── Main component ───────────────────────────────────────────────────────── */
 export default function Food() {
+  const location = useLocation();
   const [menuItems, setMenuItems] = useState([]);
   const [filtered,  setFiltered]  = useState([]);
   const [category,  setCategory]  = useState('All');
@@ -61,6 +63,12 @@ export default function Food() {
       .catch(() => setError('Failed to load menu. Please try again.'))
       .finally(() => setLoading(false));
   }, []);
+
+  useEffect(() => {
+    const params = new URLSearchParams(location.search);
+    const q = params.get('q') || '';
+    setSearch(q);
+  }, [location.search]);
 
   useEffect(() => {
     let items = [...menuItems];
@@ -112,36 +120,62 @@ export default function Food() {
           <Typography
             sx={{
               fontSize: '0.9rem',
-              fontWeight: 700,
+              fontWeight: 800,
               letterSpacing: 4,
               textTransform: 'uppercase',
-              color: '#f59e0b',
+              color: '#3B82F6',
               mb: 3,
             }}
           >
             5Rings Kitchen
           </Typography>
           <Typography
+            className="text-gradient"
             sx={{ fontWeight: 900, letterSpacing: -2, mb: 3, lineHeight: 1, fontSize: { xs: '3.5rem', md: '5.5rem' } }}
           >
-            Our Menu
+            Elite Canteens
           </Typography>
           <Typography
-            sx={{ fontSize: '1.25rem', color: 'rgba(255,255,255,0.55)', maxWidth: 540, mx: 'auto', lineHeight: 1.8 }}
+            sx={{ fontSize: '1.25rem', color: '#94A3B8', maxWidth: 540, mx: 'auto', lineHeight: 1.8, fontWeight: 500 }}
           >
-            Fresh meals prepared daily by our certified kitchen teams for every event and occasion.
+            Fresh meals prepared daily by our certified kitchen teams for elite performance.
           </Typography>
         </Container>
       </Box>
 
       {/* ── Filter bar ── */}
-      <Box sx={{ className: 'glass-panel', bgcolor: 'transparent', borderBottom: '1px solid rgba(255,255,255,0.05)', px: 3, py: 3 }}>
+      <Box
+        sx={{
+          bgcolor: 'transparent',
+          borderTop: 'none',
+          borderBottom: 'none',
+          boxShadow: 'none',
+          px: { xs: 2, md: 3 },
+          py: { xs: 2.5, md: 3 },
+          backdropFilter: 'none',
+          position: 'relative',
+          '&::before': {
+            content: '""',
+            position: 'absolute',
+            inset: 0,
+            background: 'radial-gradient(1200px 120px at 20% 50%, rgba(59,130,246,0.08), transparent 60%)',
+            pointerEvents: 'none'
+          }
+        }}
+      >
         <Container maxWidth="xl">
-          <Box sx={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 2 }}>
-            {/* Search */}
+          <Box
+            sx={{
+              display: 'flex',
+              alignItems: 'center',
+              gap: 1.5,
+              flexWrap: { xs: 'wrap', md: 'nowrap' },
+              overflowX: { xs: 'auto', md: 'visible' }
+            }}
+          >
             <TextField
               size="small"
-              placeholder="Search dishes…"
+              placeholder="Search dishes..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               InputProps={{
@@ -159,18 +193,22 @@ export default function Food() {
                 ) : null,
               }}
               sx={{
-                width: { xs: '100%', sm: 300 },
+                width: { xs: '100%', md: 300 },
+                flexShrink: 0,
                 '& .MuiOutlinedInput-root': {
-                  borderRadius: 2,
-                  fontSize: '1rem',
-                  height: 46,
-                  '& fieldset': { borderColor: 'rgba(255,255,255,0.1)' },
+                  borderRadius: 999,
+                  fontSize: '1.05rem',
+                  height: 50,
+                  bgcolor: 'rgba(12,18,33,0.9)',
+                  '& fieldset': { borderColor: 'rgba(255,255,255,0.22)' },
+                  '&:hover fieldset': { borderColor: 'rgba(99,102,241,0.6)' },
+                  '&.Mui-focused fieldset': { borderColor: '#3B82F6' },
+                  boxShadow: '0 0 0 1px rgba(59,130,246,0.08) inset'
                 },
               }}
             />
 
-            {/* Category tabs */}
-            <Box sx={{ display: 'flex', gap: 1, flexWrap: 'wrap' }}>
+            <Box sx={{ display: 'flex', gap: 1, flexWrap: 'nowrap', overflowX: 'auto' }}>
               {CATEGORIES.map((cat) => (
                 <Chip
                   key={cat}
@@ -178,25 +216,24 @@ export default function Food() {
                   onClick={() => setCategory(cat)}
                   sx={{
                     fontWeight: 700,
-                    fontSize: '1rem',
-                    height: 44,
-                    borderRadius: 2,
+                    fontSize: '0.95rem',
+                    height: 38,
+                    borderRadius: 999,
                     cursor: 'pointer',
-                    bgcolor: category === cat ? '#3B82F6' : 'transparent',
-                    color: category === cat ? '#fff' : '#64748b',
+                    bgcolor: category === cat ? 'rgba(59,130,246,0.95)' : 'rgba(255,255,255,0.06)',
+                    color: category === cat ? '#fff' : '#CBD5E1',
                     border: '1px solid',
-                    borderColor: category === cat ? '#3B82F6' : '#e2e8f0',
-                    '&:hover': { bgcolor: category === cat ? '#2563EB' : 'rgba(255,255,255,0.05)' },
-                    '& .MuiChip-label': { px: 2 },
+                    borderColor: category === cat ? 'rgba(59,130,246,0.9)' : 'rgba(148,163,184,0.25)',
+                    '&:hover': { bgcolor: category === cat ? '#2563EB' : 'rgba(255,255,255,0.1)' },
+                    '& .MuiChip-label': { px: 1.8 },
                   }}
                 />
               ))}
             </Box>
 
-            <Divider orientation="vertical" flexItem sx={{ mx: 0.5, display: { xs: 'none', lg: 'block' } }} />
+            <Divider orientation="vertical" flexItem sx={{ display: { xs: 'none', md: 'block' }, borderColor: 'rgba(255,255,255,0.12)' }} />
 
-            {/* Diet tabs */}
-            <Box sx={{ display: 'flex', gap: 1, flexWrap: 'wrap' }}>
+            <Box sx={{ display: 'flex', gap: 1, flexWrap: 'nowrap', overflowX: 'auto' }}>
               {DIET_OPTIONS.map((opt) => (
                 <Chip
                   key={opt.key}
@@ -204,16 +241,16 @@ export default function Food() {
                   onClick={() => setDiet(opt.key)}
                   sx={{
                     fontWeight: 700,
-                    fontSize: '1rem',
-                    height: 44,
-                    borderRadius: 2,
+                    fontSize: '0.95rem',
+                    height: 38,
+                    borderRadius: 999,
                     cursor: 'pointer',
-                    bgcolor: diet === opt.key ? '#16a34a' : 'transparent',
-                    color: diet === opt.key ? '#fff' : '#64748b',
+                    bgcolor: diet === opt.key ? 'rgba(22,163,74,0.95)' : 'rgba(255,255,255,0.06)',
+                    color: diet === opt.key ? '#fff' : '#CBD5E1',
                     border: '1px solid',
-                    borderColor: diet === opt.key ? '#16a34a' : '#e2e8f0',
-                    '&:hover': { bgcolor: diet === opt.key ? '#15803d' : 'rgba(255,255,255,0.05)' },
-                    '& .MuiChip-label': { px: 2 },
+                    borderColor: diet === opt.key ? 'rgba(22,163,74,0.9)' : 'rgba(148,163,184,0.25)',
+                    '&:hover': { bgcolor: diet === opt.key ? '#15803d' : 'rgba(255,255,255,0.1)' },
+                    '& .MuiChip-label': { px: 1.8 },
                   }}
                 />
               ))}
@@ -338,13 +375,13 @@ export default function Food() {
                       {/* Diet badges */}
                       <Box sx={{ display: 'flex', gap: 0.5, flexWrap: 'wrap', mb: 1.5 }}>
                         {item.isVegetarian && (
-                          <Chip label="Veg" sx={{ fontSize: '0.85rem', height: 30, bgcolor: '#dcfce7', color: '#16a34a', fontWeight: 700 }} />
+                          <Chip label="Veg" sx={{ fontSize: '0.75rem', height: 26, bgcolor: 'rgba(22, 163, 74, 0.1)', color: '#16a34a', fontWeight: 800, border: '1px solid rgba(22, 163, 74, 0.2)' }} />
                         )}
                         {item.isVegan && (
-                          <Chip label="Vegan" sx={{ fontSize: '0.85rem', height: 30, bgcolor: '#dcfce7', color: '#15803d', fontWeight: 700 }} />
+                          <Chip label="Vegan" sx={{ fontSize: '0.75rem', height: 26, bgcolor: 'rgba(22, 163, 74, 0.1)', color: '#16a34a', fontWeight: 800, border: '1px solid rgba(22, 163, 74, 0.2)' }} />
                         )}
                         {item.isGlutenFree && (
-                          <Chip label="GF" sx={{ fontSize: '0.85rem', height: 30, bgcolor: '#fef9c3', color: '#a16207', fontWeight: 700 }} />
+                          <Chip label="GF" sx={{ fontSize: '0.75rem', height: 26, bgcolor: 'rgba(245, 158, 11, 0.1)', color: '#f59e0b', fontWeight: 800, border: '1px solid rgba(245, 158, 11, 0.2)' }} />
                         )}
                       </Box>
 

@@ -1,11 +1,11 @@
 import React from 'react';
-import { Box, Container, Typography, Grid, Card, Button, Chip, List, ListItem, ListItemText } from '@mui/material';
+import { Box, Container, Typography, Grid, Card, Button, Chip, List, ListItem, ListItemText, Stack, Divider, GlobalStyles } from '@mui/material';
 import Layout from '../components/Layout.js';
 import MessageIcon from '@mui/icons-material/Message';
 import AccessTimeIcon from '@mui/icons-material/AccessTime';
 import PeopleIcon from '@mui/icons-material/People';
 import EmojiEventsIcon from '@mui/icons-material/EmojiEvents';
-import FiberManualRecordIcon from '@mui/icons-material/FiberManualRecord';
+import CheckCircleOutlineIcon from '@mui/icons-material/CheckCircleOutline';
 
 const Services = () => {
   const WHATSAPP_NUMBER = '919876543210';
@@ -44,97 +44,238 @@ const Services = () => {
 
   return (
     <Layout>
-      <Box sx={{ pt: { xs: 10, md: 12 }, bgcolor: 'transparent', minHeight: '100vh' }}>
-        <Container maxWidth="lg" sx={{ pb: { xs: 8, md: 12 } }}>
-          {/* Hero */}
-          <Box sx={{ maxWidth: 900, mx: 'auto', textAlign: 'center', mb: 10 }}>
-            <Typography variant="h1" fontWeight={900} sx={{ fontSize: { xs: '2.5rem', sm: '3rem', md: '4.5rem' }, mb: 3, color: 'text.primary' }}>
-              Our{' '}
-              <Box component="span" sx={{ position: 'relative', display: 'inline-block', '&::after': { content: '""', position: 'absolute', bottom: 8, left: 0, width: '100%', height: 12, bgcolor: 'rgba(0, 0, 0, 0.1)', zIndex: -1 } }}>
-                Services
+      <>
+        <GlobalStyles
+          styles={{
+            '@import': [
+              "url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap')",
+            ],
+          }}
+        />
+        <Box
+          sx={{
+            pt: { xs: 10, md: 12 },
+            minHeight: '100vh',
+            bgcolor: '#0B1120',
+            background:
+              'radial-gradient(1200px 600px at 15% -10%, rgba(59,130,246,0.28), transparent 60%), radial-gradient(900px 500px at 90% 0%, rgba(16,185,129,0.22), transparent 55%), #0B1120',
+            fontFamily: "'IBM Plex Sans', 'Segoe UI', sans-serif",
+          }}
+        >
+          <Container maxWidth="lg" sx={{ pb: { xs: 8, md: 12 } }}>
+            {/* Hero */}
+            <Box sx={{ maxWidth: 900, mx: 'auto', textAlign: 'center', mb: { xs: 6, md: 8 } }}>
+              <Typography
+                variant="overline"
+                sx={{
+                  letterSpacing: 3,
+                  color: 'rgba(148,163,184,0.9)',
+                  fontWeight: 700,
+                  display: 'block',
+                  mb: 1,
+                  textTransform: 'uppercase',
+                }}
+              >
+                Facilities and Coaching
+              </Typography>
+              <Typography
+                variant="h1"
+                sx={{
+                  fontFamily: "'Space Grotesk', 'Segoe UI', sans-serif",
+                  fontWeight: 800,
+                  fontSize: { xs: '2.8rem', md: '4.5rem' },
+                  lineHeight: 1.05,
+                  mb: 2,
+                  color: '#F8FAFC',
+                  letterSpacing: -1,
+                }}
+              >
+                Professional services built for performance
+              </Typography>
+              <Typography
+                variant="h6"
+                sx={{
+                  color: '#94A3B8',
+                  fontSize: { xs: '1.05rem', md: '1.25rem' },
+                  fontWeight: 500,
+                  maxWidth: 720,
+                  mx: 'auto',
+                }}
+              >
+                Structured training environments, premium facilities, and dedicated coaching for every level of athlete.
+              </Typography>
+              <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1.5} justifyContent="center" sx={{ mt: 3 }}>
+                <Button
+                  variant="contained"
+                  startIcon={<MessageIcon />}
+                  href={getWhatsAppUrl('general')}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  sx={{
+                    bgcolor: '#2563EB',
+                    textTransform: 'none',
+                    px: 3,
+                    py: 1.4,
+                    borderRadius: 2.5,
+                    fontWeight: 700,
+                    boxShadow: '0 12px 30px rgba(37,99,235,0.35)',
+                    '&:hover': { bgcolor: '#1D4ED8' },
+                  }}
+                >
+                  Talk to our team
+                </Button>
+                <Button
+                  variant="outlined"
+                  href="#ongoing-services"
+                  sx={{
+                    color: '#E2E8F0',
+                    borderColor: 'rgba(148,163,184,0.35)',
+                    textTransform: 'none',
+                    px: 3,
+                    py: 1.4,
+                    borderRadius: 2.5,
+                    fontWeight: 600,
+                    '&:hover': { borderColor: 'rgba(148,163,184,0.65)', bgcolor: 'rgba(148,163,184,0.06)' },
+                  }}
+                >
+                  View availability
+                </Button>
+              </Stack>
+            </Box>
+
+            {/* Features */}
+            <Grid container spacing={3} justifyContent="center" sx={{ mb: { xs: 7, md: 10 } }}>
+              {features.map((feature) => (
+                <Grid item xs={12} sm={4} key={feature.title}>
+                  <Card
+                    elevation={0}
+                    sx={{ 
+                      p: 4,
+                      textAlign: 'left',
+                      borderRadius: 4,
+                      height: '100%',
+                      border: '1px solid rgba(148,163,184,0.18)',
+                      background: 'linear-gradient(160deg, rgba(30,41,59,0.65), rgba(15,23,42,0.8))',
+                      transition: 'all 0.35s ease',
+                      '&:hover': { transform: 'translateY(-8px)', borderColor: 'rgba(99,102,241,0.5)' },
+                      mx: { xs: 0, sm: 'auto' },
+                      maxWidth: 340,
+                    }}
+                  >
+                    <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5, mb: 2 }}>
+                      <Box sx={{ width: 44, height: 44, borderRadius: 3, bgcolor: 'rgba(99,102,241,0.16)', display: 'grid', placeItems: 'center', color: '#A5B4FC' }}>
+                        {feature.icon}
+                      </Box>
+                      <Typography variant="h6" sx={{ fontWeight: 800, color: '#F8FAFC' }}>{feature.title}</Typography>
+                    </Box>
+                    <Typography variant="body2" sx={{ color: '#94A3B8', lineHeight: 1.7 }}>{feature.description}</Typography>
+                  </Card>
+                </Grid>
+              ))}
+            </Grid>
+
+            <Box id="ongoing-services" sx={{ mb: { xs: 9, md: 12 } }}>
+              <Box sx={{ mb: 4 }}>
+                <Typography variant="overline" sx={{ color: '#94A3B8', letterSpacing: 2.5, fontWeight: 700 }}>Now available</Typography>
+                <Typography variant="h2" sx={{ fontWeight: 800, fontSize: { xs: '2.2rem', md: '3.2rem' }, color: '#F8FAFC', mb: 1 }}>
+                  Ongoing Services
+                </Typography>
+                <Typography variant="body1" sx={{ color: '#94A3B8', maxWidth: 620 }}>
+                  Choose the right program for your goals. Each service includes dedicated coaching and priority support.
+                </Typography>
               </Box>
-            </Typography>
-            <Typography variant="h5" color="text.secondary" sx={{ fontSize: '1.25rem' }}>
-              Comprehensive sports services designed for athletes of all levels.
-            </Typography>
-          </Box>
-
-          {/* Features */}
-          <Grid container spacing={3} sx={{ mb: 12 }}>
-            {features.map((feature) => (
-              <Grid item xs={12} sm={4} key={feature.title}>
-                <Card elevation={0} sx={{ p: 3, textAlign: 'center', bgcolor: 'background.paper', border: '1px solid', borderColor: 'rgba(255, 255, 255, 0.08)', borderRadius: 3, boxShadow: '0 8px 32px rgba(0, 0, 0, 0.3)' }}>
-                  <Box sx={{ color: 'text.primary', mb: 2 }}>{feature.icon}</Box>
-                  <Typography variant="h6" fontWeight={700} sx={{ mb: 1 }}>{feature.title}</Typography>
-                  <Typography variant="body2" color="text.secondary">{feature.description}</Typography>
-                </Card>
-              </Grid>
-            ))}
-          </Grid>
-
-          {/* Ongoing Services */}
-          <Box sx={{ mb: 10 }}>
-            <Typography variant="h2" fontWeight={900} sx={{ fontSize: { xs: '2rem', md: '3rem' }, mb: 6 }}>
-              Ongoing Services
-            </Typography>
-            <Grid container spacing={4}>
+              <Grid container spacing={4}>
               {ongoingServices.map((service) => (
                 <Grid item xs={12} sm={6} lg={4} key={service.name}>
                   <Card
                     elevation={0}
                     sx={{
-                      p: 3,
+                      p: 4,
                       height: '100%',
                       display: 'flex',
                       flexDirection: 'column',
-                      bgcolor: 'background.paper',
-                      border: '1px solid',
-                      borderColor: 'rgba(255, 255, 255, 0.08)',
-                      borderRadius: 3,
-                      boxShadow: '0 8px 32px rgba(0, 0, 0, 0.3)',
-                      '&:hover': { borderColor: 'primary.main', transform: 'translateY(-4px)', boxShadow: '0 12px 24px rgba(0, 0, 0, 0.08)' },
-                      transition: 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)'
+                      borderRadius: 4,
+                      border: '1px solid rgba(148,163,184,0.18)',
+                      background: 'linear-gradient(180deg, rgba(15,23,42,0.85), rgba(2,6,23,0.9))',
+                      transition: 'all 0.4s ease',
+                      '&:hover': { transform: 'translateY(-10px)', borderColor: 'rgba(99,102,241,0.55)' }
                     }}
                   >
-                    <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', mb: 2 }}>
-                      <Typography variant="h5" fontWeight={700}>{service.name}</Typography>
-                      <Chip label={service.type} size="small" sx={{ bgcolor: 'rgba(0, 0, 0, 0.05)', color: 'text.secondary', fontWeight: 600 }} />
+                    <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', mb: 3 }}>
+                      <Typography variant="h5" sx={{ fontWeight: 800, color: '#F8FAFC' }}>{service.name}</Typography>
+                      <Chip label={service.type} size="small" sx={{ bgcolor: 'rgba(99,102,241,0.12)', color: '#C7D2FE', fontWeight: 700, border: '1px solid rgba(99,102,241,0.3)', fontSize: '0.7rem', px: 1 }} />
                     </Box>
-                    <List sx={{ mb: 2, flexGrow: 1 }}>
+                    <List sx={{ mb: 4, flexGrow: 1 }}>
                       {service.features.map((feature) => (
-                        <ListItem key={feature} sx={{ py: 0.5, px: 0 }}>
-                          <FiberManualRecordIcon sx={{ fontSize: 8, color: 'text.primary', mr: 1.5 }} />
-                          <ListItemText primary={feature} primaryTypographyProps={{ variant: 'body2', color: 'text.secondary' }} />
+                        <ListItem key={feature} sx={{ py: 1, px: 0 }}>
+                          <CheckCircleOutlineIcon sx={{ fontSize: 18, color: '#38BDF8', mr: 1.5 }} />
+                          <ListItemText primary={feature} primaryTypographyProps={{ variant: 'body2', sx: { color: '#94A3B8', fontWeight: 500 } }} />
                         </ListItem>
                       ))}
                     </List>
-                    <Button variant="contained" fullWidth startIcon={<MessageIcon />} href={getWhatsAppUrl(service.name)} target="_blank" rel="noopener noreferrer" sx={{ bgcolor: '#25D366', color: 'white', textTransform: 'none', py: 1.5, borderRadius: 2, boxShadow: 'none', '&:hover': { bgcolor: '#1FAF56', boxShadow: '0 4px 12px rgba(37, 211, 102, 0.3)' }, transition: 'all 0.3s ease' }}>
-                      Book Now
+                    <Button
+                      variant="contained"
+                      fullWidth
+                      startIcon={<MessageIcon />}
+                      href={getWhatsAppUrl(service.name)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      sx={{
+                        bgcolor: '#0F172A',
+                        color: '#E2E8F0',
+                        textTransform: 'none',
+                        py: 1.4,
+                        borderRadius: 2.5,
+                        fontWeight: 700,
+                        border: '1px solid rgba(148,163,184,0.3)',
+                        '&:hover': { bgcolor: '#111827', borderColor: 'rgba(99,102,241,0.6)', boxShadow: '0 10px 25px rgba(15,23,42,0.6)' },
+                        transition: 'all 0.3s ease'
+                      }}
+                    >
+                      Request slot
                     </Button>
                   </Card>
                 </Grid>
               ))}
             </Grid>
-          </Box>
+            </Box>
 
-          {/* Coming Soon */}
-          <Box>
-            <Typography variant="h2" fontWeight={900} sx={{ fontSize: { xs: '2rem', md: '3rem' }, mb: 6 }}>
-              Coming Soon
-            </Typography>
-            <Grid container spacing={2}>
-              {upcomingServices.map((service) => (
-                <Grid item xs={6} sm={4} md={2} key={service.name}>
-                  <Card elevation={0} sx={{ p: 3, textAlign: 'center', bgcolor: 'background.paper', border: '1px dashed', borderColor: 'rgba(255, 255, 255, 0.2)', borderRadius: 3, opacity: 0.6 }}>
-                    <Typography variant="h6" fontWeight={700} sx={{ mb: 0.5, fontSize: '1rem' }}>{service.name}</Typography>
-                    <Typography variant="caption" color="text.secondary">{service.type}</Typography>
-                  </Card>
-                </Grid>
-              ))}
-            </Grid>
-          </Box>
-        </Container>
-      </Box>
+            {/* Coming Soon */}
+            <Box>
+              <Stack direction="row" alignItems="center" spacing={2} sx={{ mb: 3 }}>
+                <Divider sx={{ flex: 1, borderColor: 'rgba(148,163,184,0.2)' }} />
+                <Typography variant="overline" sx={{ color: '#94A3B8', letterSpacing: 2, fontWeight: 700 }}>Coming soon</Typography>
+                <Divider sx={{ flex: 1, borderColor: 'rgba(148,163,184,0.2)' }} />
+              </Stack>
+              <Typography variant="h3" sx={{ fontWeight: 800, color: '#F8FAFC', mb: 4, textAlign: 'center' }}>
+                Upcoming Programs
+              </Typography>
+              <Grid container spacing={2.5}>
+                {upcomingServices.map((service) => (
+                  <Grid item xs={6} sm={4} md={2} key={service.name}>
+                    <Card
+                      elevation={0}
+                      sx={{
+                        p: 2.5,
+                        textAlign: 'center',
+                        bgcolor: 'rgba(15,23,42,0.7)',
+                        border: '1px dashed rgba(148,163,184,0.35)',
+                        borderRadius: 3,
+                        color: '#CBD5E1',
+                        transition: 'all 0.3s ease',
+                        '&:hover': { borderColor: 'rgba(99,102,241,0.6)', color: '#E2E8F0' }
+                      }}
+                    >
+                      <Typography variant="subtitle1" fontWeight={700} sx={{ mb: 0.5 }}>{service.name}</Typography>
+                      <Typography variant="caption" sx={{ color: '#94A3B8' }}>{service.type}</Typography>
+                    </Card>
+                  </Grid>
+                ))}
+              </Grid>
+            </Box>
+          </Container>
+        </Box>
+      </>
     </Layout>
   );
 };

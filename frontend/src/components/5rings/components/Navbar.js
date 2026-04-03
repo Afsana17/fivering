@@ -154,7 +154,7 @@ const Navbar = () => {
   ];
 
   const drawer = (
-    <Box sx={{ width: 280, height: '100%', bgcolor: 'background.paper' }}>
+    <Box sx={{ width: 280, height: '100%', bgcolor: '#0B1120', borderLeft: '1px solid rgba(255,255,255,0.08)' }}>
       <Box sx={{ p: 3, display: 'flex', justifyContent: 'space-between', alignItems: 'center', background: 'linear-gradient(135deg, #0f172a 0%, #1e293b 100%)' }}>
         <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
           <Box
@@ -183,18 +183,18 @@ const Navbar = () => {
             component={RouterLink}
             to={item.path}
             onClick={handleDrawerToggle}
-            sx={{
-              color: location.pathname === item.path ? '#F8FAFC' : '#94A3B8',
-              bgcolor: location.pathname === item.path ? 'rgba(59, 130, 246, 0.15)' : 'transparent',
-              borderRadius: 2,
-              mb: 0.5,
-              borderLeft: location.pathname === item.path ? '3px solid #3b82f6' : '3px solid transparent',
-              '&:hover': {
-                bgcolor: alpha('#3b82f6', 0.06),
-                color: 'text.primary',
-              },
-              transition: 'all 0.2s ease'
-            }}
+              sx={{
+                color: location.pathname === item.path ? '#F8FAFC' : '#94A3B8',
+                bgcolor: location.pathname === item.path ? 'rgba(59, 130, 246, 0.15)' : 'transparent',
+                borderRadius: 2,
+                mb: 0.5,
+                borderLeft: location.pathname === item.path ? '3px solid #3b82f6' : '3px solid transparent',
+                '&:hover': {
+                  bgcolor: alpha('#3b82f6', 0.1),
+                  color: '#fff',
+                },
+                transition: 'all 0.2s ease'
+              }}
           >
             <ListItemText primary={item.text} primaryTypographyProps={{ fontWeight: location.pathname === item.path ? 700 : 500 }} />
           </ListItem>
@@ -227,28 +227,33 @@ const Navbar = () => {
     <>
       <AppBar
         position="fixed"
-        elevation={scrolled ? 1 : 0}
+        elevation={0}
         sx={{
-          bgcolor: scrolled ? 'rgba(11, 17, 32, 0.85)' : 'rgba(11, 17, 32, 0.5)',
-          backdropFilter: 'blur(20px)',
-          borderBottom: '1px solid',
-          borderColor: scrolled ? 'rgba(0, 0, 0, 0.08)' : 'rgba(0, 0, 0, 0.05)',
-          transition: 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)',
-          boxShadow: scrolled ? '0 8px 32px rgba(0, 0, 0, 0.3)' : 'none',
+          bgcolor: scrolled ? 'rgba(10, 15, 28, 0.92)' : 'rgba(10, 15, 28, 0.65)',
+          backdropFilter: 'blur(18px)',
+          borderBottom: '1px solid rgba(255, 255, 255, 0.08)',
+          transition: 'all 0.4s cubic-bezier(0.4, 0, 0.2, 1)',
+          boxShadow: scrolled ? '0 10px 36px rgba(0, 0, 0, 0.28)' : '0 6px 22px rgba(0, 0, 0, 0.18)',
           '&::before': {
             content: '""',
             position: 'absolute',
             top: 0,
             left: 0,
             right: 0,
-            height: 3,
-            background: 'linear-gradient(90deg, #0f172a 0%, #3b82f6 50%, #0f172a 100%)',
+            height: 2,
+            background: 'linear-gradient(90deg, rgba(15,23,42,0) 0%, rgba(59,130,246,0.8) 50%, rgba(15,23,42,0) 100%)',
             zIndex: 1,
           }
         }}
       >
         <Container maxWidth="xl">
-          <Toolbar sx={{ px: { xs: 0, sm: 2 } }}>
+          <Toolbar
+            sx={{
+              px: { xs: 0, sm: 1 },
+              minHeight: { xs: 64, md: 72 },
+              gap: 2
+            }}
+          >
             <Box
               component={RouterLink}
               to="/"
@@ -272,19 +277,20 @@ const Navbar = () => {
                   width: { xs: 45, md: 50 },
                   borderRadius: '50%',
                   objectFit: 'cover',
-                  mr: 2,
+                  mr: 1.5,
                   border: '2px solid rgba(59, 130, 246, 0.3)',
                   boxShadow: '0 0 10px rgba(59, 130, 246, 0.4)',
                 }}
               />
               <Typography
                 variant="h5"
-                fontWeight={800}
                 sx={{
                   display: { xs: 'none', sm: 'block' },
-                  color: 'text.primary',
-                  letterSpacing: 0.5,
-                  fontSize: '1.5rem'
+                  color: '#F8FAFC',
+                  fontWeight: 900,
+                  letterSpacing: 0.8,
+                  fontSize: '1.45rem',
+                  fontFamily: 'Outfit, sans-serif'
                 }}
               >
                 5RINGS
@@ -292,7 +298,7 @@ const Navbar = () => {
             </Box>
 
             {!isMobile && (
-              <Box sx={{ display: 'flex', gap: 0.5 }}>
+              <Box sx={{ display: 'flex', gap: 0.25 }}>
                 {menuItems.map((item) => (
                   <Button
                     key={item.text}
@@ -301,21 +307,21 @@ const Navbar = () => {
                     sx={{
                       color: location.pathname === item.path ? '#F8FAFC' : '#94A3B8',
                       textTransform: 'none',
-                      fontSize: '0.95rem',
+                      fontSize: '0.92rem',
                       fontWeight: location.pathname === item.path ? 700 : 500,
-                      px: 2.5,
-                      py: 1,
-                      borderRadius: 2,
+                      px: 2,
+                      py: 0.85,
+                      borderRadius: 999,
                       bgcolor: location.pathname === item.path ? 'rgba(59, 130, 246, 0.15)' : 'transparent',
                       position: 'relative',
                       '&::after': {
                         content: '""',
                         position: 'absolute',
-                        bottom: 6,
+                        bottom: 5,
                         left: '50%',
                         transform: `translateX(-50%) scaleX(${location.pathname === item.path ? 1 : 0})`,
                         width: '60%',
-                        height: 2.5,
+                        height: 2,
                         bgcolor: 'text.primary',
                         transition: 'transform 0.25s ease',
                         borderRadius: 2
@@ -423,19 +429,20 @@ const Navbar = () => {
                     onClose={handleNotificationClose}
                     PaperProps={{
                       sx: {
-                        bgcolor: 'background.paper',
+                        bgcolor: '#0B1120',
                         border: '1px solid rgba(255, 255, 255, 0.1)',
-                        boxShadow: '0 8px 32px rgba(0, 0, 0, 0.4)',
-                        borderRadius: 2,
-                        mt: 1.5,
+                        boxShadow: '0 20px 50px rgba(0, 0, 0, 0.5)',
+                        borderRadius: 3,
+                        mt: 2,
                         minWidth: 320,
-                        maxHeight: 400,
-                        overflowY: 'auto'
+                        maxHeight: 450,
+                        overflowY: 'auto',
+                        backgroundImage: 'none'
                       }
                     }}
                   >
-                    <Box sx={{ p: 2, borderBottom: '1px solid rgba(0, 0, 0, 0.08)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                      <Typography variant="h6" fontWeight={600}>Notifications</Typography>
+                    <Box sx={{ p: 2.5, borderBottom: '1px solid rgba(255, 255, 255, 0.08)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                      <Typography variant="h6" sx={{ fontWeight: 800, color: '#F8FAFC' }}>Notifications</Typography>
                       {unreadCount > 0 && (
                         <Typography variant="caption" color="primary" sx={{ cursor: 'pointer' }} onClick={markAllRead}>
                           Mark all read
@@ -509,15 +516,15 @@ const Navbar = () => {
                     onClose={handleUserMenuClose}
                     PaperProps={{
                       sx: {
-                        bgcolor: 'background.paper',
-                        color: 'text.primary',
-                        border: '1px solid',
-                        borderColor: 'rgba(255, 255, 255, 0.1)',
-                        boxShadow: '0 8px 32px rgba(0, 0, 0, 0.4)',
-                        borderRadius: 2,
-                        mt: 1.5,
-                        minWidth: 240,
+                        bgcolor: '#0f172a',
+                        color: '#F8FAFC',
+                        border: '1px solid rgba(255, 255, 255, 0.1)',
+                        boxShadow: '0 25px 60px rgba(0, 0, 0, 0.6)',
+                        borderRadius: 3,
+                        mt: 2,
+                        minWidth: 260,
                         overflow: 'visible',
+                        backgroundImage: 'none',
                         '&::before': {
                           content: '""',
                           position: 'absolute',
@@ -639,13 +646,18 @@ const Navbar = () => {
           top: 0,
           left: 0,
           right: 0,
+          bottom: 0,
           zIndex: 1300,
-          bgcolor: 'rgba(11, 17, 32, 0.95)', backdropFilter: 'blur(20px)',
-          backdropFilter: 'blur(20px)',
-          borderBottom: '1px solid rgba(0, 0, 0, 0.08)',
-          pt: { xs: 8, md: 10 },
-          pb: 4
+          bgcolor: 'rgba(11, 17, 32, 0.95)',
+          backdropFilter: 'blur(30px)',
+          display: 'flex',
+          flexDirection: 'column',
+          justifyContent: 'center',
+          animation: 'fadeIn 0.3s ease-out'
         }}>
+          <IconButton onClick={handleSearchToggle} sx={{ position: 'absolute', top: 30, right: 30, color: 'white' }}>
+            <CloseIcon sx={{ fontSize: 32 }} />
+          </IconButton>
           <Container maxWidth="md">
             <Box component="form" onSubmit={handleSearchSubmit}>
               <TextField

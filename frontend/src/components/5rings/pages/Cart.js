@@ -101,9 +101,17 @@ const Cart = () => {
   return (
     <Layout>
       {/* Hero */}
-      <Box sx={{ bgcolor: '#0f172a', color: '#fff', py: { xs: 5, md: 8 }, textAlign: 'center' }}>
+      <Box
+        sx={{
+          color: '#F8FAFC',
+          py: { xs: 5, md: 8 },
+          textAlign: 'center',
+          background:
+            'radial-gradient(1000px 420px at 15% -10%, rgba(59,130,246,0.24), transparent 60%), radial-gradient(900px 420px at 85% 0%, rgba(16,185,129,0.18), transparent 55%), #0B1120',
+        }}
+      >
         <Container maxWidth="md">
-          <Typography sx={{ fontSize: '0.85rem', fontWeight: 700, letterSpacing: 4, textTransform: 'uppercase', color: '#f59e0b', mb: 2 }}>
+          <Typography sx={{ fontSize: { xs: '0.9rem', md: '1rem' }, fontWeight: 800, letterSpacing: 6, textTransform: 'uppercase', color: '#FBBF24', mb: 2.5, mt: 0.5, opacity: 0.95 }}>
             5Rings Kitchen
           </Typography>
           <Typography sx={{ fontWeight: 900, fontSize: { xs: '2.5rem', md: '4rem' }, letterSpacing: -2, lineHeight: 1 }}>
@@ -112,7 +120,7 @@ const Cart = () => {
         </Container>
       </Box>
 
-      <Box sx={{ bgcolor: 'transparent', minHeight: '60vh', py: 5 }}>
+      <Box sx={{ bgcolor: '#0B1120', minHeight: '60vh', py: 5 }}>
         <Container maxWidth="lg">
           {success && (
             <Alert severity="success" sx={{ mb: 4, borderRadius: 2 }}>
@@ -123,17 +131,17 @@ const Cart = () => {
           {cartItems.length === 0 ? (
             <Box sx={{ textAlign: 'center', py: 12 }}>
               <ShoppingCartIcon sx={{ fontSize: 72, color: '#cbd5e1', mb: 3 }} />
-              <Typography sx={{ fontWeight: 700, fontSize: '1.4rem', color: '#334155', mb: 1 }}>
+              <Typography sx={{ fontWeight: 700, fontSize: '1.4rem', color: '#E2E8F0', mb: 1 }}>
                 Your cart is empty
               </Typography>
-              <Typography sx={{ color: '#94a3b8', mb: 4 }}>
+              <Typography sx={{ color: '#94A3B8', mb: 4 }}>
                 Add some delicious items from our menu.
               </Typography>
               <Button
                 variant="contained"
                 size="large"
                 onClick={() => navigate('/food')}
-                sx={{ bgcolor: '#0f172a', borderRadius: 2, px: 4, py: 1.5, fontWeight: 700, '&:hover': { bgcolor: '#1e293b' } }}
+                sx={{ bgcolor: '#2563EB', borderRadius: 2, px: 4, py: 1.5, fontWeight: 700, '&:hover': { bgcolor: '#1D4ED8' } }}
               >
                 Browse Menu
               </Button>
@@ -143,7 +151,7 @@ const Cart = () => {
 
               {/* ── Cart Items ── */}
               <Box sx={{ flex: 2 }}>
-                <Box sx={{ bgcolor: '#fff', borderRadius: 3, border: '1px solid #e2e8f0', overflow: 'hidden' }}>
+                <Box sx={{ bgcolor: 'rgba(15,23,42,0.85)', borderRadius: 3, border: '1px solid rgba(148,163,184,0.18)', overflow: 'hidden', boxShadow: '0 20px 60px rgba(2,6,23,0.45)' }}>
                   {cartItems.map((item, index) => (
                     <React.Fragment key={item._id || item.id}>
                       <Box sx={{ display: 'flex', flexDirection: { xs: 'column', sm: 'row' }, alignItems: { xs: 'stretch', sm: 'center' }, p: { xs: 2.5, sm: 3 }, gap: { xs: 2, sm: 2.5 } }}>
@@ -159,20 +167,20 @@ const Cart = () => {
                               sx={{ width: 80, height: 80, borderRadius: 2, objectFit: 'cover', flexShrink: 0 }}
                             />
                           ) : (
-                            <Box sx={{ width: 80, height: 80, borderRadius: 2, bgcolor: '#f1f5f9', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-                              <RestaurantMenuIcon sx={{ fontSize: 32, color: '#94a3b8' }} />
+                            <Box sx={{ width: 80, height: 80, borderRadius: 2, bgcolor: 'rgba(148,163,184,0.08)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+                              <RestaurantMenuIcon sx={{ fontSize: 32, color: '#94A3B8' }} />
                             </Box>
                           )}
 
                           {/* Name + Price */}
                           <Box sx={{ flexGrow: 1, minWidth: 0 }}>
-                            <Typography sx={{ fontWeight: 700, fontSize: '1.05rem', color: '#0f172a', mb: 0.5, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                            <Typography sx={{ fontWeight: 700, fontSize: '1.05rem', color: '#F8FAFC', mb: 0.5, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                               {item.name}
                             </Typography>
-                            <Typography sx={{ fontWeight: 800, fontSize: '1.1rem', color: '#0f172a' }}>
+                            <Typography sx={{ fontWeight: 800, fontSize: '1.1rem', color: '#F8FAFC' }}>
                               ₹{(item.price * item.quantity).toFixed(2)}
                             </Typography>
-                            <Typography sx={{ fontSize: '0.8rem', color: '#94a3b8' }}>
+                            <Typography sx={{ fontSize: '0.8rem', color: '#94A3B8' }}>
                               ₹{item.price.toFixed(2)} each
                             </Typography>
                           </Box>
@@ -181,22 +189,22 @@ const Cart = () => {
                         {/* Lower Row / Right Side: Qty controls + Delete */}
                         <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: { xs: 'space-between', sm: 'flex-end' }, gap: 2, width: { xs: '100%', sm: 'auto' } }}>
                           {/* Qty controls */}
-                          <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5, border: '1px solid #e2e8f0', borderRadius: 2, px: 0.5 }}>
+                          <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5, border: '1px solid rgba(148,163,184,0.25)', borderRadius: 2, px: 0.5 }}>
                             <IconButton
                               size="small"
                               onClick={() => updateQuantity(item._id || item.id, item.quantity - 1)}
                               disabled={item.quantity <= 1}
-                              sx={{ color: '#475569' }}
+                              sx={{ color: '#CBD5E1' }}
                             >
                               <RemoveIcon fontSize="small" />
                             </IconButton>
-                            <Typography sx={{ fontWeight: 700, fontSize: '1rem', minWidth: 24, textAlign: 'center', color: '#0f172a' }}>
+                            <Typography sx={{ fontWeight: 700, fontSize: '1rem', minWidth: 24, textAlign: 'center', color: '#F8FAFC' }}>
                               {item.quantity}
                             </Typography>
                             <IconButton
                               size="small"
                               onClick={() => updateQuantity(item._id || item.id, item.quantity + 1)}
-                              sx={{ color: '#475569' }}
+                              sx={{ color: '#CBD5E1' }}
                             >
                               <AddIcon fontSize="small" />
                             </IconButton>
@@ -205,7 +213,7 @@ const Cart = () => {
                           {/* Delete */}
                           <IconButton
                             onClick={() => removeFromCart(item._id || item.id)}
-                            sx={{ color: '#ef4444', bgcolor: { xs: '#fef2f2', sm: 'transparent' }, p: { xs: 1.5, sm: 1 }, borderRadius: 2, '&:hover': { bgcolor: '#fee2e2' } }}
+                            sx={{ color: '#F87171', bgcolor: { xs: 'rgba(248,113,113,0.12)', sm: 'transparent' }, p: { xs: 1.5, sm: 1 }, borderRadius: 2, '&:hover': { bgcolor: 'rgba(248,113,113,0.2)' } }}
                           >
                             <DeleteIcon />
                           </IconButton>
@@ -220,30 +228,30 @@ const Cart = () => {
 
               {/* ── Order Summary ── */}
               <Box sx={{ flex: 1, position: { md: 'sticky' }, top: 24 }}>
-                <Box sx={{ bgcolor: '#fff', borderRadius: 3, border: '1px solid #e2e8f0', p: 3.5 }}>
-                  <Typography sx={{ fontWeight: 800, fontSize: '1.2rem', color: '#0f172a', mb: 2.5 }}>
+                <Box sx={{ bgcolor: 'rgba(15,23,42,0.9)', borderRadius: 3, border: '1px solid rgba(148,163,184,0.18)', p: 3.5, boxShadow: '0 20px 60px rgba(2,6,23,0.45)' }}>
+                  <Typography sx={{ fontWeight: 800, fontSize: '1.2rem', color: '#F8FAFC', mb: 2.5 }}>
                     Order Summary
                   </Typography>
-                  <Divider sx={{ mb: 2.5 }} />
+                  <Divider sx={{ mb: 2.5, borderColor: 'rgba(148,163,184,0.2)' }} />
 
                   <Box sx={{ mb: 2.5, display: 'flex', flexDirection: 'column', gap: 1.5 }}>
                     {cartItems.map((item) => (
                       <Box key={item._id || item.id} sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                        <Typography sx={{ fontSize: '0.9rem', color: '#475569' }}>
+                        <Typography sx={{ fontSize: '0.9rem', color: '#CBD5E1' }}>
                           {item.name} <span style={{ color: '#94a3b8' }}>× {item.quantity}</span>
                         </Typography>
-                        <Typography sx={{ fontSize: '0.9rem', fontWeight: 600, color: '#0f172a' }}>
+                        <Typography sx={{ fontSize: '0.9rem', fontWeight: 600, color: '#E2E8F0' }}>
                           ₹{(item.price * item.quantity).toFixed(2)}
                         </Typography>
                       </Box>
                     ))}
                   </Box>
 
-                  <Divider sx={{ mb: 2.5 }} />
+                  <Divider sx={{ mb: 2.5, borderColor: 'rgba(148,163,184,0.2)' }} />
 
                   <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 3 }}>
-                    <Typography sx={{ fontWeight: 800, fontSize: { xs: '0.9rem', sm: '1.1rem' }, color: '#0f172a' }}>Total</Typography>
-                    <Typography sx={{ fontWeight: 900, fontSize: { xs: '1.2rem', sm: '1.4rem' }, color: '#0f172a' }}>
+                    <Typography sx={{ fontWeight: 800, fontSize: { xs: '0.9rem', sm: '1.1rem' }, color: '#E2E8F0' }}>Total</Typography>
+                    <Typography sx={{ fontWeight: 900, fontSize: { xs: '1.2rem', sm: '1.4rem' }, color: '#F8FAFC' }}>
                       ₹{getCartTotal().toFixed(2)}
                     </Typography>
                   </Box>
@@ -255,7 +263,7 @@ const Cart = () => {
                     startIcon={<ShoppingCartCheckoutIcon />}
                     onClick={handleCheckoutClick}
                     disabled={success}
-                    sx={{ bgcolor: '#0f172a', borderRadius: 2, py: 1.5, fontWeight: 700, fontSize: '1rem', mb: 1.5, '&:hover': { bgcolor: '#1e293b' } }}
+                    sx={{ bgcolor: '#2563EB', borderRadius: 2, py: 1.5, fontWeight: 700, fontSize: '1rem', mb: 1.5, '&:hover': { bgcolor: '#1D4ED8' } }}
                   >
                     Checkout
                   </Button>
@@ -264,7 +272,7 @@ const Cart = () => {
                     fullWidth
                     variant="outlined"
                     onClick={() => navigate('/food')}
-                    sx={{ borderColor: '#e2e8f0', color: '#475569', borderRadius: 2, py: 1.5, fontWeight: 600, '&:hover': { borderColor: '#0f172a', color: '#0f172a', bgcolor: 'transparent' } }}
+                    sx={{ borderColor: 'rgba(148,163,184,0.4)', color: '#CBD5E1', borderRadius: 2, py: 1.5, fontWeight: 600, '&:hover': { borderColor: '#93C5FD', color: '#E2E8F0', bgcolor: 'transparent' } }}
                   >
                     Continue Shopping
                   </Button>

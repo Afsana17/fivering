@@ -135,14 +135,14 @@ const OrderTableRow = ({ order, onUpdateStatus, showActions }) => {
         {/* Order ID */}
         <TableCell sx={{ whiteSpace: 'nowrap' }}>
           <Tooltip title={`Full ID: ${order._id}`} placement="right">
-            <Box>
-              <Typography sx={{ fontWeight: 900, fontFamily: 'monospace', color: borderColor, fontSize: '0.82rem', lineHeight: 1.2 }}>
-                #{order._id.slice(-8).toUpperCase()}
-              </Typography>
-              <Typography variant="caption" sx={{ fontFamily: 'monospace', color: '#94a3b8', fontSize: '0.6rem' }}>
-                {order._id.slice(0, 8)}…
-              </Typography>
-            </Box>
+          <Box>
+            <Typography sx={{ fontWeight: 900, fontFamily: 'monospace', color: borderColor, fontSize: '0.85rem', lineHeight: 1.2, letterSpacing: 0.5 }}>
+              #{order._id.slice(-8).toUpperCase()}
+            </Typography>
+            <Typography variant="caption" sx={{ fontFamily: 'monospace', color: '#94a3b8', fontSize: '0.65rem' }}>
+              {order._id.slice(0, 8)}…
+            </Typography>
+          </Box>
           </Tooltip>
         </TableCell>
 
@@ -162,7 +162,7 @@ const OrderTableRow = ({ order, onUpdateStatus, showActions }) => {
         </TableCell>
 
         {/* Total */}
-        <TableCell sx={{ fontWeight: 800, whiteSpace: 'nowrap', color: '#0f172a' }}>
+        <TableCell sx={{ fontWeight: 900, whiteSpace: 'nowrap', color: '#F8FAFC', fontSize: '0.95rem' }}>
           ₹{order.totalAmount?.toFixed(2)}
         </TableCell>
 
@@ -239,10 +239,10 @@ const OrderTableRow = ({ order, onUpdateStatus, showActions }) => {
                 <Typography variant="caption" sx={{ fontWeight: 800, textTransform: 'uppercase', letterSpacing: .6, color: '#64748b', display: 'block', mb: 1 }}>
                   Items Breakdown
                 </Typography>
-                <Paper elevation={0} sx={{ bgcolor: '#f8fafc', borderRadius: 1.5, overflow: 'hidden', border: '1px solid rgba(0,0,0,0.06)' }}>
+                <Paper elevation={0} sx={{ bgcolor: 'rgba(255,255,255,0.03)', borderRadius: 2, overflow: 'hidden', border: '1px solid rgba(255,255,255,0.06)' }}>
                   <Table size="small">
                     <TableHead>
-                      <TableRow sx={{ '& th': { bgcolor: '#f1f5f9', fontWeight: 700, fontSize: '0.68rem', textTransform: 'uppercase', color: '#64748b', letterSpacing: .4, py: 0.8 } }}>
+                      <TableRow sx={{ '& th': { bgcolor: 'rgba(255,255,255,0.05)', fontWeight: 800, fontSize: '0.68rem', textTransform: 'uppercase', color: '#94A3B8', letterSpacing: 1, py: 1.2, borderBottom: '1px solid rgba(255,255,255,0.08)' } }}>
                         <TableCell>Item</TableCell>
                         <TableCell align="center">Qty</TableCell>
                         <TableCell align="right">Unit</TableCell>
@@ -251,16 +251,16 @@ const OrderTableRow = ({ order, onUpdateStatus, showActions }) => {
                     </TableHead>
                     <TableBody>
                       {order.items.map((item, idx) => (
-                        <TableRow key={idx} sx={{ '&:last-child td': { border: 0 } }}>
-                          <TableCell sx={{ fontSize: '0.78rem', fontWeight: 600 }}>{item.name}</TableCell>
+                        <TableRow key={idx} sx={{ '& td': { borderBottom: '1px solid rgba(255,255,255,0.04)', color: '#F8FAFC' }, '&:last-child td': { border: 0 } }}>
+                          <TableCell sx={{ fontSize: '0.78rem', fontWeight: 700 }}>{item.name}</TableCell>
                           <TableCell align="center" sx={{ fontSize: '0.78rem' }}>{item.quantity}</TableCell>
-                          <TableCell align="right" sx={{ fontSize: '0.78rem', color: '#64748b' }}>₹{item.price}</TableCell>
-                          <TableCell align="right" sx={{ fontSize: '0.78rem', fontWeight: 700 }}>₹{(item.price * item.quantity).toFixed(2)}</TableCell>
+                          <TableCell align="right" sx={{ fontSize: '0.78rem', color: '#94A3B8' }}>₹{item.price}</TableCell>
+                          <TableCell align="right" sx={{ fontSize: '0.78rem', fontWeight: 800 }}>₹{(item.price * item.quantity).toFixed(2)}</TableCell>
                         </TableRow>
                       ))}
-                      <TableRow sx={{ bgcolor: '#f1f5f9' }}>
-                        <TableCell colSpan={3} sx={{ fontWeight: 700, fontSize: '0.78rem' }}>Total</TableCell>
-                        <TableCell align="right" sx={{ fontWeight: 900, fontSize: '0.88rem', color: '#0f172a' }}>₹{order.totalAmount?.toFixed(2)}</TableCell>
+                      <TableRow sx={{ bgcolor: 'rgba(255,255,255,0.02)' }}>
+                        <TableCell colSpan={3} sx={{ fontWeight: 800, fontSize: '0.78rem', color: '#F8FAFC' }}>Total</TableCell>
+                        <TableCell align="right" sx={{ fontWeight: 900, fontSize: '0.9rem', color: '#10B981' }}>₹{order.totalAmount?.toFixed(2)}</TableCell>
                       </TableRow>
                     </TableBody>
                   </Table>
@@ -559,43 +559,52 @@ export default function KitchenDashboard() {
       {/* Header card */}
       <Card
         elevation={0}
-        sx={{ mb: 3, background: 'linear-gradient(135deg, #0f172a 0%, #1e293b 55%, #064e3b 100%)', color: 'white', borderRadius: 3, overflow: 'hidden', position: 'relative' }}
+        sx={{ 
+          mb: 3, 
+          background: 'linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #064e3b 100%)', 
+          color: 'white', 
+          borderRadius: 4, 
+          overflow: 'hidden', 
+          position: 'relative',
+          border: '1px solid rgba(255,255,255,0.08)',
+          boxShadow: '0 8px 32px rgba(0,0,0,0.3)'
+        }}
       >
-        <CardContent sx={{ p: { xs: 3, md: 4 } }}>
+        <CardContent sx={{ p: { xs: 3, md: 5 }, position: 'relative', zIndex: 2 }}>
           <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 3 }}>
             <Box>
-              <Stack direction="row" alignItems="center" spacing={1.5} sx={{ mb: 0.8 }}>
-                <RestaurantIcon sx={{ fontSize: 30, opacity: 0.9 }} />
-                <Typography variant="h4" sx={{ fontWeight: 900, letterSpacing: '-0.5px' }}>
+              <Stack direction="row" alignItems="center" spacing={2} sx={{ mb: 1 }}>
+                <RestaurantIcon sx={{ fontSize: 40, color: '#10B981' }} />
+                <Typography variant="h3" className="text-gradient" sx={{ fontWeight: 900, mb: 0.5 }}>
                   Kitchen Dashboard
                 </Typography>
               </Stack>
-              <Typography variant="body2" sx={{ opacity: 0.7 }}>
-                Confirm → Prepare → Ready → Deliver
+              <Typography variant="body1" sx={{ opacity: 0.7, maxWidth: 450 }}>
+                Manage live orders • Track preparation • Ensure quality
               </Typography>
             </Box>
-            <Stack direction="row" spacing={1.5} alignItems="center" flexWrap="wrap" sx={{ gap: 1.5 }}>
+            <Stack direction="row" spacing={2} alignItems="center" flexWrap="wrap">
               {/* Active stat box */}
-              <Box sx={{ textAlign: 'center', px: 2.5, py: 1.5, borderRadius: 2, bgcolor: alpha('#FFD700', 0.12), border: '1px solid rgba(255,215,0,0.3)', backdropFilter: 'blur(8px)', minWidth: 80 }}>
-                <Typography variant="h4" sx={{ fontWeight: 900, color: '#FFD700', lineHeight: 1 }}>{activeCount}</Typography>
-                <Typography variant="caption" sx={{ color: alpha('#FFD700', 0.85), fontWeight: 600, textTransform: 'uppercase', letterSpacing: .5, display: 'block', mt: 0.3 }}>Active</Typography>
+              <Box sx={{ textAlign: 'center', px: 3, py: 2, borderRadius: 3, bgcolor: 'rgba(255,215,0,0.05)', border: '1px solid rgba(255,215,0,0.2)', backdropFilter: 'blur(8px)', minWidth: 100 }}>
+                <Typography variant="h3" sx={{ fontWeight: 900, color: '#FFD700', lineHeight: 1 }}>{activeCount}</Typography>
+                <Typography variant="caption" sx={{ color: '#FFD700', fontWeight: 800, textTransform: 'uppercase', letterSpacing: 1, display: 'block', mt: 0.5 }}>Active</Typography>
               </Box>
               {/* Delivered today stat box */}
-              <Box sx={{ textAlign: 'center', px: 2.5, py: 1.5, borderRadius: 2, bgcolor: alpha('#00e676', 0.1), border: '1px solid rgba(0,230,118,0.25)', backdropFilter: 'blur(8px)', minWidth: 80 }}>
-                <Typography variant="h4" sx={{ fontWeight: 900, color: '#00e676', lineHeight: 1 }}>{deliveredToday}</Typography>
-                <Typography variant="caption" sx={{ color: alpha('#00e676', 0.85), fontWeight: 600, textTransform: 'uppercase', letterSpacing: .5, display: 'block', mt: 0.3 }}>Today</Typography>
+              <Box sx={{ textAlign: 'center', px: 3, py: 2, borderRadius: 3, bgcolor: 'rgba(16,185,129,0.05)', border: '1px solid rgba(16,185,129,0.2)', backdropFilter: 'blur(8px)', minWidth: 100 }}>
+                <Typography variant="h3" sx={{ fontWeight: 900, color: '#10B981', lineHeight: 1 }}>{deliveredToday}</Typography>
+                <Typography variant="caption" sx={{ color: '#10B981', fontWeight: 800, textTransform: 'uppercase', letterSpacing: 1, display: 'block', mt: 0.5 }}>Today</Typography>
               </Box>
               <Tooltip title="Refresh orders">
-                <IconButton onClick={() => loadOrders(false)} sx={{ color: 'white', bgcolor: alpha('#fff', 0.08), border: '1px solid rgba(255,255,255,0.15)', '&:hover': { bgcolor: alpha('#fff', 0.14) } }}>
+                <IconButton onClick={() => loadOrders(false)} sx={{ color: 'white', bgcolor: 'rgba(255,255,255,0.08)', border: '1px solid rgba(255,255,255,0.15)', '&:hover': { bgcolor: 'rgba(255,255,255,0.15)', transform: 'rotate(180deg)' }, transition: 'all 0.5s ease' }}>
                   <RefreshIcon />
                 </IconButton>
               </Tooltip>
             </Stack>
           </Box>
         </CardContent>
-        {/* Decorative circles */}
-        <Box sx={{ position: 'absolute', top: -50, right: -50, width: 180, height: 180, borderRadius: '50%', bgcolor: 'rgba(255,255,255,0.03)', pointerEvents: 'none' }} />
-        <Box sx={{ position: 'absolute', bottom: -35, right: 120, width: 110, height: 110, borderRadius: '50%', bgcolor: 'rgba(16,185,129,0.12)', pointerEvents: 'none' }} />
+        {/* Decorative elements */}
+        <Box sx={{ position: 'absolute', top: -60, right: -60, width: 240, height: 240, borderRadius: '50%', background: 'radial-gradient(circle, rgba(16, 185, 129, 0.2) 0%, transparent 70%)', pointerEvents: 'none' }} />
+        <Box sx={{ position: 'absolute', bottom: -80, right: 120, width: 180, height: 180, borderRadius: '50%', background: 'radial-gradient(circle, rgba(236, 72, 153, 0.1) 0%, transparent 70%)', pointerEvents: 'none' }} />
       </Card>
 
       {/* Alerts */}
@@ -616,15 +625,24 @@ export default function KitchenDashboard() {
       {successMsg && <Alert severity="success" sx={{ mb: 2 }} onClose={() => setSuccessMsg('')}>{successMsg}</Alert>}
 
       {/* ── Status tabs + Notifications tab ─── */}
-      <Paper sx={{ mb: 2, borderRadius: 2, overflow: 'hidden', border: '1px solid rgba(0,0,0,0.07)', boxShadow: '0 2px 12px rgba(0,0,0,0.04)' }}>
+      <Paper className="glass-panel" elevation={0} sx={{ mb: 4, borderRadius: 4, overflow: 'hidden', bgcolor: 'transparent' }}>
         <Tabs
           value={tabIndex}
           onChange={(_, v) => setTabIndex(v)}
           variant="scrollable"
           scrollButtons="auto"
           sx={{
-            '& .MuiTab-root': { textTransform: 'none', fontWeight: 600, fontSize: '0.85rem', color: '#64748b', minHeight: 52, '&.Mui-selected': { color: '#0f172a', fontWeight: 700 } },
-            '& .MuiTabs-indicator': { height: 3, borderRadius: '3px 3px 0 0' },
+            px: 2,
+            borderBottom: '1px solid rgba(255,255,255,0.1)',
+            '& .MuiTab-root': {
+              textTransform: 'none',
+              fontWeight: 700,
+              color: '#94A3B8',
+              minHeight: 64,
+              fontSize: '0.9rem',
+              '&.Mui-selected': { color: '#6366f1' }
+            },
+            '& .MuiTabs-indicator': { bgcolor: '#6366f1', height: 3, borderRadius: '3px 3px 0 0' },
           }}
         >
           {/* Order status tabs */}
@@ -661,7 +679,7 @@ export default function KitchenDashboard() {
 
       {/* ── Notifications panel (index 6) ───── */}
       {tabIndex === NOTIF_TAB_INDEX ? (
-        <Paper elevation={0} sx={{ p: 3, borderRadius: 2, border: '1px solid rgba(0,0,0,0.07)', boxShadow: '0 2px 12px rgba(0,0,0,0.04)' }}>
+        <Paper elevation={0} className="glass-panel-static" sx={{ p: 3, borderRadius: 2 }}>
           <NotificationsPanel />
         </Paper>
       ) : (
@@ -672,7 +690,7 @@ export default function KitchenDashboard() {
               <Typography variant="body2" sx={{ color: '#94a3b8', fontWeight: 600 }}>Loading orders…</Typography>
             </Box>
           ) : filteredOrders.length === 0 ? (
-            <Paper elevation={0} sx={{ borderRadius: 2, border: '1px solid rgba(0,0,0,0.07)', py: 8, textAlign: 'center', boxShadow: '0 2px 12px rgba(0,0,0,0.04)' }}>
+            <Paper elevation={0} className="glass-panel-static" sx={{ borderRadius: 2, py: 8, textAlign: 'center' }}>
               {React.cloneElement(STATUS_CONFIG[currentStatus]?.icon || <RestaurantIcon />, { sx: { fontSize: 56, color: '#e2e8f0', mb: 2, display: 'block', mx: 'auto' } })}
               <Typography variant="h6" sx={{ color: '#94a3b8', fontWeight: 700, mb: 0.5 }}>
                 No {STATUS_CONFIG[currentStatus]?.label} orders
@@ -687,11 +705,11 @@ export default function KitchenDashboard() {
               </Typography>
             </Paper>
           ) : (
-            <TableContainer component={Paper} sx={{ borderRadius: 2, border: '1px solid rgba(0,0,0,0.07)', boxShadow: '0 2px 12px rgba(0,0,0,0.05)' }}>
+            <TableContainer component={Paper} elevation={0} className="glass-panel-static" sx={{ borderRadius: 2 }}>
               <Table size="small" stickyHeader>
                 <TableHead>
-                  <TableRow sx={{ '& th': { bgcolor: '#0f172a', color: 'white', fontWeight: 700, fontSize: '0.72rem', textTransform: 'uppercase', letterSpacing: .6, borderBottom: 'none', whiteSpace: 'nowrap' } }}>
-                    <TableCell sx={{ width: 40, bgcolor: '#0f172a' }} />
+                  <TableRow sx={{ '& th': { bgcolor: 'rgba(255,255,255,0.03)', color: '#94A3B8', fontWeight: 800, fontSize: '0.75rem', textTransform: 'uppercase', letterSpacing: 1, borderBottom: '1px solid rgba(255,255,255,0.1)', whiteSpace: 'nowrap' } }}>
+                    <TableCell sx={{ width: 40, bgcolor: 'rgba(255,255,255,0.01)' }} />
                     <TableCell>Order ID</TableCell>
                     <TableCell>Customer</TableCell>
                     <TableCell>Items</TableCell>

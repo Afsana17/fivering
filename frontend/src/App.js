@@ -19,6 +19,7 @@ import Products from './components/5rings/pages/Products';
 import Events from './components/5rings/pages/Events';
 import Food from './components/5rings/pages/Food';
 import Cart from './components/5rings/pages/Cart';
+import Search from './components/5rings/pages/Search';
 import NotFound from './components/5rings/pages/NotFound';
 
 // Auth & Dashboard Pages
@@ -99,6 +100,7 @@ function App() {
               <Route path="/events"   element={<RouteErrorBoundary><PublicRoute><Events /></PublicRoute></RouteErrorBoundary>} />
               <Route path="/food"     element={<RouteErrorBoundary><PublicRoute><Food /></PublicRoute></RouteErrorBoundary>} />
               <Route path="/cart"     element={<RouteErrorBoundary><PublicRoute><Cart /></PublicRoute></RouteErrorBoundary>} />
+              <Route path="/search"   element={<RouteErrorBoundary><PublicRoute><Search /></PublicRoute></RouteErrorBoundary>} />
               <Route path="/gallery"  element={<RouteErrorBoundary><PublicRoute><Gallery /></PublicRoute></RouteErrorBoundary>} />
               <Route path="/contact"  element={<RouteErrorBoundary><PublicRoute><Contact /></PublicRoute></RouteErrorBoundary>} />
 

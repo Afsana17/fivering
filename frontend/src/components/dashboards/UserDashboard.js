@@ -7,7 +7,6 @@ import {
   Grid,
   Card,
   CardContent,
-  CardMedia,
   Button,
   Chip,
   Avatar,
@@ -23,14 +22,12 @@ import {
   Zoom,
 } from '@mui/material';
 import {
-  ShoppingBag,
   ConfirmationNumber,
   EmojiEvents,
   Notifications,
   Visibility,
   ArrowForward,
   Star,
-  LocationOn,
   CalendarToday,
   TrendingUp,
   LocalFireDepartment,
@@ -42,10 +39,37 @@ import { useNotifications } from '../../context/NotificationContext';
 // ── Severity colour map ───────────────────────────────────────────────────────
 const SEV_COLOR = { warning: '#F97316', success: '#10B981', info: '#3B82F6', error: '#EF4444' };
 const SEV_BG = {
-  warning: 'rgba(249, 115, 22, 0.04)',
-  success: 'rgba(16, 185, 129, 0.04)',
-  info: 'rgba(59, 130, 246, 0.04)',
-  error: 'rgba(239, 68, 68, 0.04)',
+  warning: 'rgba(249, 115, 22, 0.06)',
+  success: 'rgba(16, 185, 129, 0.06)',
+  info: 'rgba(59, 130, 246, 0.06)',
+  error: 'rgba(239, 68, 68, 0.06)',
+};
+const SURFACE = '#111827';
+const SURFACE_ALT = '#0F172A';
+const BORDER_SUBTLE = 'rgba(148, 163, 184, 0.12)';
+const SHADOW_SOFT = '0 8px 18px rgba(2, 6, 23, 0.5)';
+const PANEL_SX = {
+  bgcolor: SURFACE,
+  border: `1px solid ${BORDER_SUBTLE}`,
+  borderRadius: 2,
+  boxShadow: SHADOW_SOFT,
+};
+const PANEL_SX_ALT = {
+  bgcolor: SURFACE_ALT,
+  border: `1px solid ${BORDER_SUBTLE}`,
+  borderRadius: 2,
+  boxShadow: SHADOW_SOFT,
+};
+const SUBCARD_SX = {
+  p: 2,
+  background: '#0E1628',
+  border: `1px solid ${BORDER_SUBTLE}`,
+  borderRadius: 1.5,
+  transition: 'all 0.25s ease',
+  '&:hover': {
+    boxShadow: '0 12px 22px rgba(2, 6, 23, 0.55)',
+    borderColor: 'rgba(148, 163, 184, 0.22)',
+  },
 };
 
 function UserDashboard({ user }) {
@@ -133,143 +157,162 @@ function UserDashboard({ user }) {
   };
 
   return (
-    <Container maxWidth="xl" sx={{ mt: 4, mb: 4, background: 'transparent', minHeight: '100vh', pt: 4 }}>
+    <Box
+      sx={{
+        minHeight: '100vh',
+        py: { xs: 2, md: 4 },
+        background: '#0B1120',
+        backgroundImage: 'linear-gradient(180deg, #0B1120 0%, #0F172A 100%)',
+      }}
+    >
+      <Container
+        maxWidth={false}
+        sx={{
+          mt: { xs: 2, md: 3 },
+          mb: { xs: 4, md: 6 },
+          px: { xs: 2, sm: 3, md: 4, lg: 6 },
+        }}
+      >
       {/* Welcome Board */}
       <Fade in={mounted} timeout={800}>
         <Card
           elevation={0}
           sx={{
-            mb: 4,
-            background: 'linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 50%, #1a1a1a 100%)',
+            mb: 3,
+            background: 'linear-gradient(135deg, #0f172a 0%, #111827 55%, #0f172a 100%)',
             color: 'white',
-            borderRadius: 4,
+            borderRadius: 3,
             overflow: 'hidden',
             position: 'relative',
-            '&::before': {
-              content: '""',
-              position: 'absolute',
-              inset: 0,
-              background: 'linear-gradient(135deg, rgba(59, 130, 246, 0.1) 0%, rgba(139, 92, 246, 0.1) 100%)',
-              opacity: 0.6
-            }
+            border: `1px solid ${BORDER_SUBTLE}`,
+            boxShadow: SHADOW_SOFT,
           }}
         >
-          <CardContent sx={{ p: { xs: 3, md: 4 }, position: 'relative', zIndex: 2 }}>
-            <Box sx={{ 
-              display: 'flex', 
-              justifyContent: 'space-between', 
-              alignItems: 'center', 
-              flexDirection: { xs: 'column', md: 'row' },
-              gap: 2,
-              textAlign: { xs: 'center', md: 'left' }
-            }}>
-              <Box>
-                <Typography variant="h3" sx={{ 
-                  fontWeight: 900, 
-                  mb: 1,
-                  fontSize: { xs: '1.75rem', md: '2.25rem' }
-                }}>
-                  Welcome back, {user?.name?.split(' ')[0]}! 👋
+          <CardContent sx={{ p: { xs: 2.5, md: 3.5 }, position: 'relative', zIndex: 2 }}>
+            <Box
+              sx={{
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                gap: { xs: 2, md: 4 },
+                flexDirection: { xs: 'column', md: 'row' },
+              }}
+            >
+              <Box sx={{ flex: 1, minWidth: 0, textAlign: { xs: 'center', md: 'left' } }}>
+                <Typography
+                  variant="h3"
+                  className="text-gradient"
+                  sx={{
+                    fontWeight: 800,
+                    mb: 0.6,
+                    fontSize: { xs: '1.55rem', md: '2.1rem' },
+                  }}
+                >
+                  Welcome back, {user?.name?.split(' ')[0]}
                 </Typography>
-                <Typography variant="h6" sx={{ 
-                  opacity: 0.9,
-                  fontWeight: 400,
-                  fontSize: { xs: '1rem', md: '1.1rem' }
-                }}>
+                <Typography
+                  variant="h6"
+                  sx={{
+                    color: '#94A3B8',
+                    fontWeight: 400,
+                    fontSize: { xs: '0.95rem', md: '1.02rem' },
+                  }}
+                >
                   Here's what's happening with your account today
                 </Typography>
-                
-                {/* Quick Stats Bar */}
-                <Box sx={{ 
-                  display: 'flex', 
-                  gap: 4, 
-                  mt: 3,
-                  justifyContent: { xs: 'center', md: 'flex-start' },
-                  flexWrap: 'wrap'
-                }}>
-                  <Box sx={{ textAlign: 'center' }}>
-                    <Typography variant="h4" sx={{ fontWeight: 700, color: '#10B981' }}>
-                      {stats.totalTickets}
-                    </Typography>
-                    <Typography variant="caption" sx={{ opacity: 0.8 }}>
-                      Tickets
-                    </Typography>
-                  </Box>
-                  <Box sx={{ textAlign: 'center' }}>
-                    <Typography variant="h4" sx={{ fontWeight: 700, color: '#F59E0B' }}>
-                      {stats.upcomingEvents}
-                    </Typography>
-                    <Typography variant="caption" sx={{ opacity: 0.8 }}>
-                      Upcoming
-                    </Typography>
-                  </Box>
-                  <Box sx={{ textAlign: 'center' }}>
-                    <Typography variant="h4" sx={{ fontWeight: 700, color: '#EF4444' }}>
-                      {stats.recentProducts}
-                    </Typography>
-                    <Typography variant="caption" sx={{ opacity: 0.8 }}>
-                      Viewed
-                    </Typography>
-                  </Box>
+
+                <Box
+                  sx={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: { xs: 2, md: 3 },
+                    mt: 2,
+                    justifyContent: { xs: 'center', md: 'flex-start' },
+                    flexWrap: 'wrap',
+                  }}
+                >
+                  <Box sx={{ minWidth: 90, textAlign: 'left' }}>
+                      <Typography variant="h4" sx={{ fontWeight: 800, color: '#10B981', lineHeight: 1, fontSize: '1.7rem' }}>
+                        {stats.totalTickets}
+                      </Typography>
+                      <Typography variant="caption" sx={{ color: '#94A3B8', letterSpacing: 0.4 }}>
+                        Tickets
+                      </Typography>
+                    </Box>
+                  <Box sx={{ minWidth: 90, textAlign: 'left' }}>
+                      <Typography variant="h4" sx={{ fontWeight: 800, color: '#F59E0B', lineHeight: 1, fontSize: '1.7rem' }}>
+                        {stats.upcomingEvents}
+                      </Typography>
+                      <Typography variant="caption" sx={{ color: '#94A3B8', letterSpacing: 0.4 }}>
+                        Upcoming
+                      </Typography>
+                    </Box>
+                  <Box sx={{ minWidth: 90, textAlign: 'left' }}>
+                      <Typography variant="h4" sx={{ fontWeight: 800, color: '#EF4444', lineHeight: 1, fontSize: '1.7rem' }}>
+                        {stats.recentProducts}
+                      </Typography>
+                      <Typography variant="caption" sx={{ color: '#94A3B8', letterSpacing: 0.4 }}>
+                        Viewed
+                      </Typography>
+                    </Box>
                 </Box>
-              </Box>
-              
-              {/* User Profile Section */}
-              <Box sx={{ display: 'flex', alignItems: 'center', gap: 2 }}>
-                <Avatar sx={{ 
-                  width: { xs: 60, md: 80 }, 
-                  height: { xs: 60, md: 80 },
-                  bgcolor: 'rgba(255, 255, 255, 0.2)',
-                  border: '3px solid rgba(255, 255, 255, 0.3)',
-                  fontSize: { xs: '1.5rem', md: '2rem' },
-                  fontWeight: 700
-                }}>
+                </Box>
+
+              <Box
+                sx={{
+                  flexShrink: 0,
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: { xs: 'center', md: 'flex-end' },
+                  gap: 2,
+                  width: { xs: '100%', md: 'auto' },
+                }}
+              >
+                <Avatar
+                  sx={{
+                    width: { xs: 56, md: 72 },
+                    height: { xs: 56, md: 72 },
+                    bgcolor: 'rgba(148, 163, 184, 0.12)',
+                    border: '1px solid rgba(148, 163, 184, 0.28)',
+                    fontSize: { xs: '1.4rem', md: '1.8rem' },
+                    fontWeight: 800,
+                    boxShadow: '0 10px 18px rgba(2,6,23,0.45)',
+                  }}
+                >
                   {user?.name?.charAt(0)?.toUpperCase() || 'U'}
                 </Avatar>
                 <Chip
                   icon={<Star sx={{ fontSize: 16 }} />}
                   label="ATHLETE"
                   sx={{
-                    bgcolor: 'rgba(255, 255, 255, 0.9)',
-                    color: '#1a1a1a',
-                    fontWeight: 700,
-                    fontSize: '0.8rem',
+                    bgcolor: 'rgba(15, 23, 42, 0.85)',
+                    color: '#E2E8F0',
+                    fontWeight: 800,
+                    fontSize: '0.78rem',
                     px: 2,
-                    py: 3,
+                    py: 2.5,
+                    border: '1px solid rgba(148, 163, 184, 0.28)',
+                    letterSpacing: 0.4,
                     '& .MuiChip-icon': {
-                      color: '#F59E0B'
-                    }
+                      color: '#F59E0B',
+                    },
                   }}
                 />
               </Box>
             </Box>
           </CardContent>
-          
-          {/* Decorative Elements */}
-          <Box sx={{
-            position: 'absolute',
-            top: -50,
-            right: -50,
-            width: 200,
-            height: 200,
-            borderRadius: '50%',
-            background: 'radial-gradient(circle, rgba(59, 130, 246, 0.2) 0%, transparent 70%)',
-          }} />
-          <Box sx={{
-            position: 'absolute',
-            bottom: -30,
-            left: -30,
-            width: 150,
-            height: 150,
-            borderRadius: '50%',
-            background: 'radial-gradient(circle, rgba(139, 92, 246, 0.15) 0%, transparent 70%)',
-          }} />
+          <Box sx={{ position: 'absolute', top: -60, right: -60, width: 220, height: 220, borderRadius: '50%', background: 'radial-gradient(circle, rgba(59,130,246,0.18) 0%, transparent 70%)', pointerEvents: 'none' }} />
+          <Box sx={{ position: 'absolute', bottom: -80, left: 80, width: 180, height: 180, borderRadius: '50%', background: 'radial-gradient(circle, rgba(14,165,233,0.12) 0%, transparent 70%)', pointerEvents: 'none' }} />
         </Card>
       </Fade>
 
       {/* Enhanced Stats Cards */}
       <Zoom in={mounted} style={{ transitionDelay: '400ms' }}>
-        <Grid container spacing={3} sx={{ mb: 4 }}>
+        <Grid
+          container
+          spacing={{ xs: 2, md: 2.5 }}
+          sx={{ mb: 3, alignItems: 'stretch', justifyContent: 'flex-start' }}
+        >
           {[
             {
               title: 'My Tickets',
@@ -306,93 +349,97 @@ function UserDashboard({ user }) {
           ].map((stat, index) => (
             <Grid item xs={12} sm={6} md={3} key={stat.title}>
               <Card
-                className="glass-panel"
                 elevation={0}
                 sx={{
-                  background: 'rgba(15, 23, 42, 0.6)',
-                  backdropFilter: 'blur(16px)',
-                  border: '1px solid rgba(255, 255, 255, 0.1)',
-                  borderRadius: 3,
+                  ...PANEL_SX,
                   position: 'relative',
                   overflow: 'hidden',
+                  minHeight: 150,
                   transition: 'all 0.3s ease',
                   '&:hover': {
-                    transform: 'translateY(-4px)',
-                    boxShadow: '0 12px 24px rgba(0, 0, 0, 0.4)',
-                    borderColor: stat.color
-                  }
+                    transform: 'translateY(-3px)',
+                    boxShadow: '0 14px 26px rgba(2, 6, 23, 0.55)',
+                    borderColor: 'rgba(148, 163, 184, 0.3)',
+                  },
                 }}
               >
-                <CardContent sx={{ p: 3 }}>
-                  <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
+                <CardContent sx={{ p: 2.5 }}>
+                  <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 2 }}>
                     <Box>
-                      <Typography variant="body2" sx={{ 
-                        color: '#94A3B8', 
-                        mb: 1, 
-                        fontWeight: 600,
-                        textTransform: 'uppercase',
-                        letterSpacing: 0.5
-                      }}>
+                      <Typography
+                        variant="body2"
+                        sx={{
+                          color: '#94A3B8',
+                          mb: 0.8,
+                          fontWeight: 700,
+                          textTransform: 'uppercase',
+                          letterSpacing: 0.6,
+                        }}
+                      >
                         {stat.title}
                       </Typography>
-                      <Typography variant="h3" sx={{ 
-                        fontWeight: 900, 
-                        mb: 1, 
-                        color: '#F8FAFC',
-                        fontSize: { xs: '1.75rem', md: '2rem' }
-                      }}>
+                      <Typography
+                        variant="h3"
+                        sx={{
+                          fontWeight: 900,
+                          mb: 0.6,
+                          color: '#F8FAFC',
+                          fontSize: { xs: '1.7rem', md: '1.95rem' },
+                          lineHeight: 1,
+                        }}
+                      >
                         {stat.value}
                       </Typography>
-                      <Typography variant="caption" sx={{ 
-                        color: stat.color,
-                        fontWeight: 600
-                      }}>
+                      <Typography variant="caption" sx={{ color: stat.color, fontWeight: 700 }}>
                         {stat.subtitle}
                       </Typography>
                     </Box>
-                    <Box sx={{
-                      width: 60,
-                      height: 60,
-                      borderRadius: 3,
-                      bgcolor: stat.bgColor,
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      color: stat.color
-                    }}>
+                    <Box
+                      sx={{
+                        width: 48,
+                        height: 48,
+                        borderRadius: 2.5,
+                        bgcolor: 'rgba(148, 163, 184, 0.12)',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        color: stat.color,
+                        border: '1px solid rgba(148, 163, 184, 0.28)',
+                      }}
+                    >
                       {stat.icon}
                     </Box>
                   </Box>
-                  
-                  {/* Progress Bar for Activity Score */}
+
                   {stat.title === 'Activity Score' && (
                     <Box sx={{ mt: 2 }}>
-                      <LinearProgress 
-                        variant="determinate" 
-                        value={Math.min(100, stat.value)} 
-                        sx={{ 
-                          height: 6, 
+                      <LinearProgress
+                        variant="determinate"
+                        value={Math.min(100, stat.value)}
+                        sx={{
+                          height: 6,
                           borderRadius: 3,
                           bgcolor: stat.bgColor,
                           '& .MuiLinearProgress-bar': {
                             bgcolor: stat.color,
-                            borderRadius: 3
-                          }
-                        }} 
+                            borderRadius: 3,
+                          },
+                        }}
                       />
                     </Box>
                   )}
                 </CardContent>
-                
-                {/* Decorative gradient */}
-                <Box sx={{
-                  position: 'absolute',
-                  bottom: 0,
-                  left: 0,
-                  right: 0,
-                  height: 3,
-                  background: `linear-gradient(90deg, ${stat.color}, ${stat.color}99)`
-                }} />
+
+                <Box
+                  sx={{
+                    position: 'absolute',
+                    bottom: 0,
+                    left: 0,
+                    right: 0,
+                    height: 2,
+                    background: `linear-gradient(90deg, ${stat.color}, ${stat.color}99)`,
+                  }}
+                />
               </Card>
             </Grid>
           ))}
@@ -401,25 +448,33 @@ function UserDashboard({ user }) {
 
       {/* ── Live Food Orders ────────────────────────────────────────────── */}
       <Card
-        className="glass-panel"
         elevation={0}
-        sx={{ mb: 4, background: 'rgba(15, 23, 42, 0.6)', backdropFilter: 'blur(16px)', border: '1px solid', borderColor: 'rgba(255,255,255,0.1)', borderRadius: 3, boxShadow: '0 4px 12px rgba(0,0,0,0.2)' }}
+        sx={{
+          mb: 3,
+          ...PANEL_SX,
+        }}
       >
-        <CardContent sx={{ p: 3 }}>
+        <CardContent sx={{ p: { xs: 2.5, md: 3 } }}>
           <MyFoodOrders user={user} />
         </CardContent>
       </Card>
 
       {/* Main Content Grid */}
-      <Grid container spacing={4}>
-        {/* Main Content Area */}
-        <Grid item xs={12} lg={8}>
+      <Grid container spacing={{ xs: 2.25, md: 2.75 }} alignItems="stretch" justifyContent="flex-start">
+        <Grid item xs={12} lg={8} sx={{ minWidth: 0 }}>
           {/* My Tickets Section */}
-          <Card className="glass-panel" elevation={0} sx={{ mb: 3, background: 'rgba(15, 23, 42, 0.6)', backdropFilter: 'blur(16px)', border: '1px solid', borderColor: 'rgba(255, 255, 255, 0.1)', borderRadius: 3, boxShadow: '0 4px 12px rgba(0, 0, 0, 0.2)' }}>
-            <CardContent sx={{ p: 3 }}>
+          <Card
+            elevation={0}
+            sx={{
+              mb: 2.75,
+              ...PANEL_SX_ALT,
+            }}
+          >
+            <CardContent sx={{ p: { xs: 2.5, md: 3 } }}>
               <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 3 }}>
-                <Typography variant="h6" sx={{ fontWeight: 700, color: '#F8FAFC' }}>
-                  🎟️ My Tickets
+                <Typography variant="h6" sx={{ fontWeight: 800, color: '#F8FAFC', display: 'flex', alignItems: 'center', gap: 1 }}>
+                  <ConfirmationNumber sx={{ fontSize: 20, color: '#60A5FA' }} />
+                  My Tickets
                 </Typography>
                 <Button
                   endIcon={<ArrowForward />}
@@ -428,7 +483,7 @@ function UserDashboard({ user }) {
                     textTransform: 'none',
                     color: '#60A5FA',
                     fontWeight: 600,
-                    '&:hover': { bgcolor: 'rgba(255, 255, 255, 0.05)' },
+                    '&:hover': { bgcolor: 'rgba(96, 165, 250, 0.1)' },
                   }}
                 >
                   View All
@@ -437,30 +492,10 @@ function UserDashboard({ user }) {
 
               {myTickets.length === 0 ? (
                 <Box sx={{ textAlign: 'center', py: 4 }}>
-                  <ConfirmationNumber sx={{ fontSize: 60, color: '#ccc', mb: 2 }} />
-                  <Typography variant="body1" color="text.secondary" gutterBottom>
+                  <ConfirmationNumber sx={{ fontSize: 60, color: '#475569', mb: 2 }} />
+                  <Typography variant="body1" sx={{ color: '#94A3B8' }} gutterBottom>
                     No tickets yet
                   </Typography>
-                  <Button
-                    variant="contained"
-                    onClick={() => navigate('/events')}
-                    sx={{
-                      mt: 2,
-                      bgcolor: '#1a1a1a',
-                      color: 'white',
-                      textTransform: 'none',
-                      px: 3,
-                      py: 1.2,
-                      borderRadius: 2,
-                      boxShadow: 'none',
-                      '&:hover': {
-                        bgcolor: '#2a2a2a',
-                        boxShadow: '0 4px 12px rgba(0, 0, 0, 0.15)',
-                      },
-                    }}
-                  >
-                    Browse Events
-                  </Button>
                 </Box>
               ) : (
                 <Grid container spacing={2}>
@@ -468,16 +503,7 @@ function UserDashboard({ user }) {
                     <Grid item xs={12} key={ticket._id}>
                       <Paper
                         elevation={0}
-                        sx={{
-                          p: 2.5,
-                          background: 'rgba(255, 255, 255, 0.03)',
-                          border: '1px solid',
-                          borderColor: 'rgba(255, 255, 255, 0.1)',
-                          borderLeft: '4px solid #60A5FA',
-                          borderRadius: 2,
-                          '&:hover': { boxShadow: '0 4px 12px rgba(0, 0, 0, 0.2)', borderColor: 'rgba(255, 255, 255, 0.2)' },
-                          transition: 'all 0.3s ease',
-                        }}
+                        sx={{ ...SUBCARD_SX, width: '100%' }}
                       >
                         <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
                           <Box sx={{ flex: 1 }}>
@@ -495,43 +521,7 @@ function UserDashboard({ user }) {
                                   borderRadius: 2,
                                 }}
                               />
-                              <Chip
-                                label={ticket.status}
-                                size="small"
-                                sx={{
-                                  bgcolor: ticket.status === 'booked' ? 'rgba(16, 185, 129, 0.1)' : 'rgba(255, 255, 255, 0.1)',
-                                  color: ticket.status === 'booked' ? '#10B981' : '#94A3B8',
-                                  fontWeight: 600,
-                                  borderRadius: 2,
-                                }}
-                              />
                             </Box>
-                            <Box sx={{ display: 'flex', gap: 2, mt: 1 }}>
-                              <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5 }}>
-                                <CalendarToday sx={{ fontSize: 16, color: '#94A3B8' }} />
-                                <Typography variant="body2" color="#94A3B8">
-                                  {ticket.event?.startDate
-                                    ? new Date(ticket.event.startDate).toLocaleDateString()
-                                    : 'TBA'}
-                                </Typography>
-                              </Box>
-                              <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5 }}>
-                                <LocationOn sx={{ fontSize: 16, color: 'text.secondary' }} />
-                                <Typography variant="body2" color="text.secondary">
-                                  {ticket.event?.venue?.name || 'Venue TBA'}
-                                </Typography>
-                              </Box>
-                            </Box>
-                          </Box>
-                          <Box sx={{ textAlign: 'right' }}>
-                            <Typography variant="h6" sx={{ fontWeight: 900, color: '#1a1a1a' }}>
-                              ${ticket.price}
-                            </Typography>
-                            {ticket.seatNumber && (
-                              <Typography variant="caption" color="text.secondary">
-                                Seat: {ticket.seatNumber}
-                              </Typography>
-                            )}
                           </Box>
                         </Box>
                       </Paper>
@@ -541,109 +531,31 @@ function UserDashboard({ user }) {
               )}
             </CardContent>
           </Card>
-
-          {/* Recently Viewed Products */}
-          <Card className="glass-panel" elevation={0} sx={{ background: 'rgba(15, 23, 42, 0.6)', backdropFilter: 'blur(16px)', border: '1px solid', borderColor: 'rgba(255, 255, 255, 0.1)', borderRadius: 3, boxShadow: '0 4px 12px rgba(0, 0, 0, 0.2)' }}>
-            <CardContent sx={{ p: 3 }}>
-              <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 3 }}>
-                <Typography variant="h6" sx={{ fontWeight: 700, color: '#F8FAFC' }}>
-                  👀 Recently Viewed Products
-                </Typography>
-                <Button
-                  endIcon={<ArrowForward />}
-                  onClick={() => navigate('/products')}
-                  sx={{
-                    textTransform: 'none',
-                    color: '#60A5FA',
-                    fontWeight: 600,
-                    '&:hover': { bgcolor: 'rgba(255, 255, 255, 0.05)' },
-                  }}
-                >
-                  Browse More
-                </Button>
-              </Box>
-
-              {recentlyViewed.length === 0 ? (
-                <Box sx={{ textAlign: 'center', py: 4 }}>
-                  <ShoppingBag sx={{ fontSize: 60, color: '#475569', mb: 2 }} />
-                  <Typography variant="body1" color="#94A3B8" gutterBottom>
-                    No products viewed yet
-                  </Typography>
-                  <Button
-                    variant="contained"
-                    onClick={() => navigate('/products')}
-                    sx={{
-                      mt: 2,
-                      background: 'linear-gradient(to right, #3B82F6, #2563EB)',
-                      color: 'white',
-                      textTransform: 'none',
-                      px: 3,
-                      py: 1.2,
-                      borderRadius: 2,
-                      boxShadow: 'none',
-                      '&:hover': {
-                        background: 'linear-gradient(to right, #2563EB, #1D4ED8)',
-                        boxShadow: '0 4px 12px rgba(37, 99, 235, 0.3)',
-                      },
-                    }}
-                  >
-                    Browse Products
-                  </Button>
-                </Box>
-              ) : (
-                <Grid container spacing={2}>
-                  {recentlyViewed.map((product, index) => (
-                    <Grid item xs={12} sm={6} md={4} key={index}>
-                      <Card
-                        elevation={0}
-                        sx={{
-                          cursor: 'pointer',
-                          background: 'rgba(255, 255, 255, 0.03)',
-                          border: '1px solid',
-                          borderColor: 'rgba(255, 255, 255, 0.1)',
-                          borderRadius: 2,
-                          transition: 'all 0.3s ease',
-                          '&:hover': {
-                            transform: 'translateY(-4px)',
-                            boxShadow: '0 8px 16px rgba(0, 0, 0, 0.3)',
-                            borderColor: 'rgba(255, 255, 255, 0.2)',
-                          },
-                        }}
-                        onClick={() => handleProductClick(product.id)}
-                      >
-                        <CardMedia
-                          component="img"
-                          height="140"
-                          image={product.image || 'https://via.placeholder.com/300x200?text=Product'}
-                          alt={product.name}
-                        />
-                        <CardContent>
-                          <Typography variant="subtitle2" noWrap sx={{ fontWeight: 600, color: '#F8FAFC' }}>
-                            {product.name}
-                          </Typography>
-                          <Typography variant="h6" sx={{ fontWeight: 900, mt: 0.5, color: '#60A5FA' }}>
-                            ${product.price}
-                          </Typography>
-                        </CardContent>
-                      </Card>
-                    </Grid>
-                  ))}
-                </Grid>
-              )}
-            </CardContent>
-          </Card>
         </Grid>
 
         {/* Sidebar */}
-        <Grid item xs={12} lg={4}>
-
+        <Grid
+          item
+          xs={12}
+          lg={4}
+          sx={{
+            display: 'flex',
+            flexDirection: 'column',
+            gap: 2.75,
+            alignSelf: 'stretch',
+            width: '100%',
+            minWidth: 0,
+          }}
+        >
           {/* 🔔 Order Notifications card */}
-          <Card className="glass-panel" elevation={0} sx={{ mb: 3, background: 'rgba(15, 23, 42, 0.6)', backdropFilter: 'blur(16px)', border: '1px solid', borderColor: 'rgba(255, 255, 255, 0.1)', borderRadius: 3, boxShadow: '0 4px 12px rgba(0,0,0,0.2)' }}>
-            <CardContent sx={{ p: 3 }}>
+          <Card
+            elevation={0}
+            sx={{ ...PANEL_SX_ALT, width: '100%' }}
+          >
+            <CardContent sx={{ p: { xs: 2.5, md: 3 } }}>
               <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 2 }}>
                 <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-                  <Notifications sx={{ color: '#3B82F6' }} />
-                  <Typography variant="h6" sx={{ fontWeight: 700, color: '#F8FAFC' }}>
+                  <Typography variant="h6" sx={{ fontWeight: 800, color: '#F8FAFC' }}>
                     Notifications
                   </Typography>
                   {unreadCount > 0 && (
@@ -651,7 +563,7 @@ function UserDashboard({ user }) {
                   )}
                 </Box>
                 {notifications.length > 0 && (
-                  <Button size="small" onClick={markAllRead} sx={{ textTransform: 'none', color: '#666', fontSize: '0.75rem' }}>
+                  <Button size="small" onClick={markAllRead} sx={{ textTransform: 'none', color: '#94A3B8', fontSize: '0.75rem' }}>
                     Mark all read
                   </Button>
                 )}
@@ -659,11 +571,11 @@ function UserDashboard({ user }) {
 
               {notifications.length === 0 ? (
                 <Box sx={{ textAlign: 'center', py: 3 }}>
-                  <Notifications sx={{ fontSize: 40, color: '#ccc', mb: 1 }} />
-                  <Typography variant="body2" color="text.secondary">
+                  <Notifications sx={{ fontSize: 40, color: '#475569', mb: 1 }} />
+                  <Typography variant="body2" sx={{ color: '#94A3B8' }}>
                     No notifications yet
                   </Typography>
-                  <Typography variant="caption" color="text.secondary" sx={{ display: 'block' }}>
+                  <Typography variant="caption" sx={{ color: '#94A3B8', display: 'block' }}>
                     Order status updates will appear here
                   </Typography>
                 </Box>
@@ -676,15 +588,13 @@ function UserDashboard({ user }) {
                       onClick={() => markRead(n.id)}
                       sx={{
                         p: 1.5,
-                        borderRadius: 2,
+                        borderRadius: 2.5,
                         border: '1px solid',
-                        borderColor: n.read ? 'rgba(0,0,0,0.06)' : (SEV_COLOR[n.severity] || '#3B82F6'),
-                        borderLeft: '3px solid',
-                        borderLeftColor: n.read ? 'rgba(0,0,0,0.1)' : (SEV_COLOR[n.severity] || '#3B82F6'),
+                        borderColor: n.read ? BORDER_SUBTLE : (SEV_COLOR[n.severity] || '#3B82F6'),
                         bgcolor: n.read ? 'transparent' : (SEV_BG[n.severity] || SEV_BG.info),
                         cursor: 'pointer',
                         transition: 'all 0.2s',
-                        '&:hover': { boxShadow: 1 },
+                        '&:hover': { boxShadow: '0 6px 16px rgba(0,0,0,0.3)' },
                       }}
                     >
                       <Box sx={{ display: 'flex', alignItems: 'flex-start', gap: 1 }}>
@@ -711,15 +621,22 @@ function UserDashboard({ user }) {
           </Card>
 
           {/* Activity Feed */}
-          <Card elevation={0} sx={{ mb: 3, bgcolor: 'white', border: '1px solid', borderColor: 'rgba(0, 0, 0, 0.08)', borderRadius: 3, boxShadow: '0 4px 12px rgba(0, 0, 0, 0.05)' }}>
-            <CardContent sx={{ p: 3 }}>
-              <Typography variant="h6" sx={{ fontWeight: 700, mb: 2, color: '#1a1a1a' }}>
-                📊 Recent Activity
+          <Card
+            elevation={0}
+            sx={{
+              ...PANEL_SX_ALT,
+              width: '100%',
+            }}
+          >
+            <CardContent sx={{ p: { xs: 2.5, md: 3 } }}>
+              <Typography variant="h6" sx={{ fontWeight: 800, mb: 2, color: '#F8FAFC', display: 'flex', alignItems: 'center', gap: 1 }}>
+                <TrendingUp sx={{ fontSize: 20, color: '#A78BFA' }} />
+                Recent Activity
               </Typography>
 
               {activityFeed.length === 0 ? (
                 <Box sx={{ textAlign: 'center', py: 3 }}>
-                  <Typography variant="body2" color="text.secondary">
+                  <Typography variant="body2" sx={{ color: '#94A3B8' }}>
                     No recent activity
                   </Typography>
                 </Box>
@@ -729,18 +646,18 @@ function UserDashboard({ user }) {
                     <React.Fragment key={index}>
                       <ListItem sx={{ px: 0, py: 1.5 }}>
                         <ListItemAvatar>
-                          <Avatar sx={{ bgcolor: '#1a1a1a', width: 40, height: 40 }}>
+                          <Avatar sx={{ bgcolor: 'rgba(255,255,255,0.08)', width: 40, height: 40, color: '#F8FAFC', border: '1px solid rgba(255,255,255,0.12)' }}>
                             {activity.icon}
                           </Avatar>
                         </ListItemAvatar>
                         <ListItemText
                           primary={
-                            <Typography variant="body2" sx={{ fontWeight: 600 }}>
+                            <Typography variant="body2" sx={{ fontWeight: 600, color: '#F8FAFC' }}>
                               {activity.title}
                             </Typography>
                           }
                           secondary={
-                            <Typography variant="caption" color="text.secondary">
+                            <Typography variant="caption" sx={{ color: '#94A3B8' }}>
                               {activity.subtitle} • {new Date(activity.time).toLocaleDateString()}
                             </Typography>
                           }
@@ -755,20 +672,27 @@ function UserDashboard({ user }) {
           </Card>
 
           {/* Recommended Events */}
-          <Card elevation={0} sx={{ bgcolor: 'white', border: '1px solid', borderColor: 'rgba(0, 0, 0, 0.08)', borderRadius: 3, boxShadow: '0 4px 12px rgba(0, 0, 0, 0.05)' }}>
-            <CardContent sx={{ p: 3 }}>
+          <Card
+            elevation={0}
+            sx={{
+              ...PANEL_SX_ALT,
+              width: '100%',
+            }}
+          >
+            <CardContent sx={{ p: { xs: 2.5, md: 3 } }}>
               <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 2 }}>
-                <Typography variant="h6" sx={{ fontWeight: 700, color: '#1a1a1a' }}>
-                  ⭐ Recommended Events
+                <Typography variant="h6" sx={{ fontWeight: 800, color: '#F8FAFC', display: 'flex', alignItems: 'center', gap: 1 }}>
+                  <Star sx={{ fontSize: 20, color: '#F59E0B' }} />
+                  Recommended Events
                 </Typography>
-                <IconButton size="small" sx={{ color: '#1a1a1a' }}>
+                <IconButton size="small" sx={{ color: '#94A3B8' }}>
                   <Notifications />
                 </IconButton>
               </Box>
 
               {recommendedEvents.length === 0 ? (
                 <Box sx={{ textAlign: 'center', py: 3 }}>
-                  <Typography variant="body2" color="text.secondary">
+                  <Typography variant="body2" sx={{ color: '#94A3B8' }}>
                     No events available
                   </Typography>
                 </Box>
@@ -782,35 +706,32 @@ function UserDashboard({ user }) {
                         p: 2,
                         mb: 2,
                         cursor: 'pointer',
-                        border: '1px solid',
-                        borderColor: 'rgba(0, 0, 0, 0.08)',
-                        borderRadius: 2,
+                        ...SUBCARD_SX,
                         '&:hover': {
-                          boxShadow: '0 4px 12px rgba(0, 0, 0, 0.08)',
-                          borderColor: '#1a1a1a',
+                          boxShadow: '0 12px 24px rgba(0, 0, 0, 0.34)',
+                          borderColor: 'rgba(96, 165, 250, 0.5)',
                         },
-                        transition: 'all 0.3s ease',
                       }}
                       onClick={() => handleEventClick(event._id)}
                     >
-                      <Typography variant="subtitle2" sx={{ fontWeight: 600, mb: 0.5 }}>
+                      <Typography variant="subtitle2" sx={{ fontWeight: 600, mb: 0.5, color: '#F8FAFC' }}>
                         {event.title}
                       </Typography>
                       <Box sx={{ display: 'flex', gap: 1, mb: 1 }}>
                         <Chip
                           label={event.sport}
                           size="small"
-                          sx={{ bgcolor: '#1a1a1a', color: 'white', fontWeight: 600, borderRadius: 2 }}
+                          sx={{ bgcolor: 'rgba(96, 165, 250, 0.2)', color: '#BFDBFE', fontWeight: 600, borderRadius: 2 }}
                         />
                         <Chip
                           label={event.eventType}
                           size="small"
-                          sx={{ bgcolor: 'rgba(0, 0, 0, 0.05)', color: '#666', fontWeight: 600, borderRadius: 2 }}
+                          sx={{ bgcolor: 'rgba(255, 255, 255, 0.08)', color: '#E2E8F0', fontWeight: 600, borderRadius: 2 }}
                         />
                       </Box>
                       <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5 }}>
-                        <CalendarToday sx={{ fontSize: 14, color: 'text.secondary' }} />
-                        <Typography variant="caption" color="text.secondary">
+                        <CalendarToday sx={{ fontSize: 14, color: '#94A3B8' }} />
+                        <Typography variant="caption" sx={{ color: '#94A3B8' }}>
                           {new Date(event.startDate).toLocaleDateString()}
                         </Typography>
                       </Box>
@@ -823,17 +744,17 @@ function UserDashboard({ user }) {
                     onClick={() => navigate('/events')}
                     sx={{
                       mt: 1,
-                      borderColor: '#1a1a1a',
-                      borderWidth: 2,
-                      color: '#1a1a1a',
+                      borderColor: 'rgba(148, 163, 184, 0.35)',
+                      borderWidth: 1,
+                      color: '#E2E8F0',
                       fontWeight: 600,
                       textTransform: 'none',
                       py: 1,
                       borderRadius: 2,
                       '&:hover': {
-                        borderWidth: 2,
-                        borderColor: '#1a1a1a',
-                        bgcolor: 'rgba(0, 0, 0, 0.04)',
+                        borderWidth: 1,
+                        borderColor: '#60A5FA',
+                        bgcolor: 'rgba(59, 130, 246, 0.12)',
                       },
                     }}
                   >
@@ -845,7 +766,8 @@ function UserDashboard({ user }) {
           </Card>
         </Grid>
       </Grid>
-    </Container>
+      </Container>
+    </Box>
   );
 }
 

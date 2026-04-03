@@ -17,11 +17,11 @@ const Footer = () => {
     <Box component="footer" sx={{ 
       background: 'linear-gradient(180deg, rgba(11, 17, 32, 0.9) 0%, rgba(5, 10, 21, 1) 100%)', 
       borderTop: '1px solid rgba(255, 255, 255, 0.08)',
-      boxShadow: '0 -10px 40px rgba(0,0,0,0.3)',
+      boxShadow: 'none',
       color: 'white', 
       pt: { xs: 6, md: 10 }, 
       pb: { xs: 3, md: 4 }, 
-      mt: 'auto',
+      mt: { xs: 6, md: 8 },
       position: 'relative',
       zIndex: 10,
       overflow: 'hidden'
@@ -30,7 +30,7 @@ const Footer = () => {
       <Box sx={{ position: 'absolute', top: 0, left: '50%', transform: 'translateX(-50%)', width: '80%', height: '100%', background: 'radial-gradient(ellipse at top, rgba(59,130,246,0.15) 0%, transparent 70%)', zIndex: 0, pointerEvents: 'none' }} />
 
       <Container maxWidth="lg" sx={{ position: 'relative', zIndex: 1 }}>
-        <Grid container spacing={6}>
+        <Grid container rowSpacing={{ xs: 4, md: 5 }} columnSpacing={{ xs: 5, md: 7 }} alignItems="flex-start">
           {/* Brand Section */}
           <Grid item xs={12} md={4} sx={{ textAlign: { xs: 'center', md: 'left' } }}>
             <Box sx={{ mb: 3, display: 'flex', flexDirection: 'column', alignItems: { xs: 'center', md: 'flex-start' } }}>
@@ -52,7 +52,12 @@ const Footer = () => {
               <IconButton sx={{ bgcolor: alpha('#fff', 0.05), border: '1px solid rgba(255,255,255,0.08)', color: 'white', '&:hover': { bgcolor: '#1DA1F2', borderColor: '#1DA1F2', color: 'white', transform: 'translateY(-4px)', boxShadow: '0 4px 12px rgba(29,161,242,0.4)' }, transition: 'all 0.3s ease' }}>
                 <TwitterIcon />
               </IconButton>
-              <IconButton sx={{ bgcolor: alpha('#fff', 0.05), border: '1px solid rgba(255,255,255,0.08)', color: 'white', '&:hover': { bgcolor: '#E1306C', borderColor: '#E1306C', color: 'white', transform: 'translateY(-4px)', boxShadow: '0 4px 12px rgba(225,48,108,0.4)' }, transition: 'all 0.3s ease' }}>
+              <IconButton
+                href="https://www.instagram.com/5rings_sports/"
+                target="_blank"
+                rel="noopener noreferrer"
+                sx={{ bgcolor: alpha('#fff', 0.05), border: '1px solid rgba(255,255,255,0.08)', color: 'white', '&:hover': { bgcolor: '#E1306C', borderColor: '#E1306C', color: 'white', transform: 'translateY(-4px)', boxShadow: '0 4px 12px rgba(225,48,108,0.4)' }, transition: 'all 0.3s ease' }}
+              >
                 <InstagramIcon />
               </IconButton>
               <IconButton sx={{ bgcolor: alpha('#fff', 0.05), border: '1px solid rgba(255,255,255,0.08)', color: 'white', '&:hover': { bgcolor: '#0077b5', borderColor: '#0077b5', color: 'white', transform: 'translateY(-4px)', boxShadow: '0 4px 12px rgba(0,119,181,0.4)' }, transition: 'all 0.3s ease' }}>
@@ -62,11 +67,11 @@ const Footer = () => {
           </Grid>
 
           {/* Quick Links */}
-          <Grid item xs={12} sm={6} md={3} sx={{ textAlign: { xs: 'center', sm: 'left' } }}>
+          <Grid item xs={12} sm={6} md={3} sx={{ textAlign: { xs: 'center', sm: 'left' }, pl: { xs: 0, md: 1.5 } }}>
             <Typography variant="h6" fontWeight={700} sx={{ mb: 3.5, color: 'white', fontSize: '1.1rem' }}>
               Quick Links
             </Typography>
-            <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2, alignItems: { xs: 'center', sm: 'flex-start' } }}>
+            <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2.5, alignItems: { xs: 'center', sm: 'flex-start' } }}>
               {[
                 { text: 'Home', path: '/' },
                 { text: 'About Us', path: '/about' },
@@ -79,10 +84,12 @@ const Footer = () => {
                   key={link.path}
                   component={RouterLink}
                   to={link.path}
+                  onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
                   sx={{
                     color: 'rgba(255, 255, 255, 0.7)',
                     textDecoration: 'none',
                     fontSize: '0.95rem',
+                    lineHeight: 1.6,
                     transition: 'all 0.3s ease',
                     position: 'relative',
                     width: 'fit-content',
@@ -113,13 +120,13 @@ const Footer = () => {
           </Grid>
 
           {/* Sports */}
-          <Grid item xs={12} sm={6} md={2} sx={{ textAlign: { xs: 'center', sm: 'left' } }}>
+          <Grid item xs={12} sm={6} md={2} sx={{ textAlign: { xs: 'center', sm: 'left' }, pl: { xs: 0, md: 1.5 } }}>
             <Typography variant="h6" fontWeight={700} sx={{ mb: 3.5, color: 'white', fontSize: '1.1rem' }}>
               Sports
             </Typography>
-            <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2, alignItems: { xs: 'center', sm: 'flex-start' } }}>
+            <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2.5, alignItems: { xs: 'center', sm: 'flex-start' } }}>
               {['Football', 'Cricket', 'Tennis', 'Kickboxing', 'Table Tennis', 'Silambam', 'Archery'].map((sport) => (
-                <Typography key={sport} variant="body2" sx={{ color: 'rgba(255, 255, 255, 0.7)', fontSize: '0.95rem' }}>
+                <Typography key={sport} variant="body2" sx={{ color: 'rgba(255, 255, 255, 0.7)', fontSize: '0.95rem', lineHeight: 1.6 }}>
                   {sport}
                 </Typography>
               ))}
@@ -127,33 +134,39 @@ const Footer = () => {
           </Grid>
 
           {/* Contact Info */}
-          <Grid item xs={12} md={3} sx={{ textAlign: { xs: 'center', md: 'left' } }}>
+          <Grid item xs={12} md={3} sx={{ textAlign: { xs: 'center', md: 'left' }, pl: { xs: 0, md: 1.5 } }}>
             <Typography variant="h6" fontWeight={700} sx={{ mb: 3.5, color: 'white', fontSize: '1.1rem' }}>
               Contact Us
             </Typography>
-            <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2.5, alignItems: { xs: 'center', md: 'flex-start' } }}>
-              <Box sx={{ display: 'flex', alignItems: 'flex-start', gap: 2, textAlign: 'left' }}>
+            <Box sx={{ display: 'flex', flexDirection: 'column', gap: 3, alignItems: { xs: 'center', md: 'flex-start' } }}>
+              <Box sx={{ display: 'flex', alignItems: 'flex-start', gap: 2, textAlign: 'left', maxWidth: 280 }}>
                 <LocationOnIcon sx={{ fontSize: 20, color: 'rgba(255, 255, 255, 0.5)', mt: 0.3 }} />
-                <Typography variant="body2" sx={{ opacity: 0.7, lineHeight: 1.7 }}>
+                <Link
+                  href="https://www.google.com/maps?q=90,+1st+Main+Rd,+Ambattur+Industrial+Estate,+Chennai,+Tamil+Nadu+600058"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  sx={{ color: 'rgba(255, 255, 255, 0.7)', textDecoration: 'none', lineHeight: 1.7, '&:hover': { color: 'white' }, transition: 'all 0.3s ease' }}
+                >
                   FIVERINGS SPORTS PVT LTD<br />
-                  Chennai, Tamil Nadu, India
-                </Typography>
+                  90, 1st Main Rd, Ambattur Industrial Estate<br />
+                  Chennai, Tamil Nadu 600058
+                </Link>
               </Box>
-              <Box sx={{ display: 'flex', alignItems: 'center', gap: 2 }}>
+              <Box sx={{ display: 'flex', alignItems: 'center', gap: 2, maxWidth: 280 }}>
                 <PhoneIcon sx={{ fontSize: 20, color: 'rgba(255, 255, 255, 0.5)' }} />
                 <Link href="tel:+919876543210" sx={{ color: 'rgba(255, 255, 255, 0.7)', textDecoration: 'none', '&:hover': { color: 'white' }, transition: 'all 0.3s ease' }}>
                   +91 9876543210
                 </Link>
               </Box>
-              <Box sx={{ display: 'flex', alignItems: 'center', gap: 2 }}>
+              <Box sx={{ display: 'flex', alignItems: 'center', gap: 2, maxWidth: 280 }}>
                 <EmailIcon sx={{ fontSize: 20, color: 'rgba(255, 255, 255, 0.5)' }} />
                 <Link href="mailto:info@5rings.in" sx={{ color: 'rgba(255, 255, 255, 0.7)', textDecoration: 'none', '&:hover': { color: 'white' }, transition: 'all 0.3s ease' }}>
                   info@5rings.in
                 </Link>
               </Box>
-              <Box sx={{ display: 'flex', alignItems: 'center', gap: 2 }}>
-                <WhatsAppIcon sx={{ fontSize: 20, color: '#25D366' }} />
-                <Link href={`https://wa.me/${WHATSAPP_NUMBER}`} target="_blank" sx={{ color: '#25D366', textDecoration: 'none', fontWeight: 600, '&:hover': { color: '#1FAF56' }, transition: 'all 0.3s ease' }}>
+              <Box sx={{ display: 'flex', alignItems: 'center', gap: 2, maxWidth: 280 }}>
+                <WhatsAppIcon sx={{ fontSize: 20, color: 'rgba(255, 255, 255, 0.5)' }} />
+                <Link href={`https://wa.me/${WHATSAPP_NUMBER}`} target="_blank" sx={{ color: 'rgba(255, 255, 255, 0.7)', textDecoration: 'none', fontWeight: 500, '&:hover': { color: '#25D366' }, transition: 'all 0.3s ease' }}>
                   Chat on WhatsApp
                 </Link>
               </Box>

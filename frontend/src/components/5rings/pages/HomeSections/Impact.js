@@ -46,7 +46,7 @@ const Impact = () => {
   ];
 
   return (
-    <Box sx={{ bgcolor: '#0B1120', position: 'relative', mt: -10, zIndex: 20, px: { xs: 2, md: 4 } }} id="impact-trigger">
+    <Box sx={{ bgcolor: '#0B1120', position: 'relative', mt: { xs: -4, md: -6 }, zIndex: 20, px: { xs: 2, md: 4 } }} id="impact-trigger">
       <Container maxWidth="lg" className="glass-panel" sx={{ borderRadius: { xs: 4, md: 8 }, py: { xs: 6, md: 8 }, px: { xs: 3, md: 6 } }}>
         <Grid container spacing={4} alignItems="center" justifyContent="center">
           {items.map((item, i) => (

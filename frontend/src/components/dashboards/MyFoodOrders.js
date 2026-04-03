@@ -56,12 +56,15 @@ function OrderStatusCard({ order }) {
     <Card
       elevation={0}
       sx={{
-        borderRadius: 3,
-        border: '1.5px solid',
-        borderColor: cfg.active ? `${cfg.color}.main` : 'divider',
-        mb: 2,
+        borderRadius: 4,
+        background: 'rgba(255, 255, 255, 0.03)',
+        border: '1px solid',
+        borderColor: cfg.active ? `${cfg.color}.main` : 'rgba(255, 255, 255, 0.1)',
+        mb: 2.5,
         overflow: 'visible',
         position: 'relative',
+        transition: 'all 0.3s ease',
+        '&:hover': { transform: 'translateY(-2px)', boxShadow: '0 8px 24px rgba(0,0,0,0.4)', borderColor: 'rgba(255,255,255,0.2)' }
       }}
     >
       {/* Active pulse ring */}
@@ -84,8 +87,8 @@ function OrderStatusCard({ order }) {
 
       <CardContent sx={{ pb: '12px !important' }}>
         {/* Header */}
-        <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 1 }}>
-          <Typography variant="subtitle2" sx={{ fontWeight: 700 }}>
+        <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 2 }}>
+          <Typography variant="subtitle2" sx={{ fontWeight: 800, color: '#F8FAFC' }}>
             Order #{String(order._id).slice(-6).toUpperCase()}
           </Typography>
           <Chip
@@ -105,16 +108,16 @@ function OrderStatusCard({ order }) {
         />
 
         {/* Items */}
-        <Typography variant="caption" color="text.secondary">
+        <Typography variant="caption" color="#94A3B8" sx={{ display: 'block', mb: 1, fontWeight: 500 }}>
           {order.items?.map((i) => `${i.name} ×${i.quantity}`).join(' · ')}
         </Typography>
 
-        <Box sx={{ display: 'flex', justifyContent: 'space-between', mt: 1, alignItems: 'center' }}>
-          <Typography variant="body2" sx={{ fontWeight: 700 }}>
+        <Box sx={{ display: 'flex', justifyContent: 'space-between', mt: 2, alignItems: 'center' }}>
+          <Typography variant="body2" sx={{ fontWeight: 900, color: '#F8FAFC' }}>
             ₹{order.totalAmount?.toFixed(2)}
           </Typography>
-          <Typography variant="caption" color={cfg.active ? `${cfg.color}.main` : 'text.secondary'} sx={{ fontWeight: 600 }}>
-            {cfg.active ? '● Active' : '● Closed'}
+          <Typography variant="caption" sx={{ fontWeight: 700, color: cfg.active ? (cfg.color === 'warning' ? '#f59e0b' : '#60A5FA') : '#475569' }}>
+            {cfg.active ? '● Processing' : '● Completed'}
           </Typography>
         </Box>
       </CardContent>
@@ -230,14 +233,18 @@ export default function MyFoodOrders({ user }) {
       </Snackbar>
 
       {/* Active orders */}
-      <Box sx={{ mb: 3 }}>
-        <Stack direction="row" alignItems="center" spacing={1} sx={{ mb: 2 }}>
-          <RestaurantIcon color="warning" />
-          <Typography variant="h6" sx={{ fontWeight: 700 }}>
-            Active Food Orders
+      <Box sx={{ mb: 4 }}>
+        <Stack direction="row" alignItems="center" spacing={1.5} sx={{ mb: 2.5 }}>
+          <RestaurantIcon sx={{ color: '#f59e0b', fontSize: 28 }} />
+          <Typography variant="h5" className="text-gradient" sx={{ fontWeight: 900 }}>
+            Active Orders
           </Typography>
           {activeOrders.length > 0 && (
-            <Chip label={activeOrders.length} color="warning" size="small" />
+            <Chip 
+              label={activeOrders.length} 
+              size="small" 
+              sx={{ bgcolor: 'rgba(245, 158, 11, 0.1)', color: '#f59e0b', fontWeight: 900, border: '1px solid rgba(245, 158, 11, 0.2)' }} 
+            />
           )}
         </Stack>
 
@@ -253,9 +260,9 @@ export default function MyFoodOrders({ user }) {
       {/* Past orders */}
       {pastOrders.length > 0 && (
         <Box>
-          <Divider sx={{ mb: 2 }} />
-          <Typography variant="subtitle2" color="text.secondary" sx={{ mb: 1, fontWeight: 600 }}>
-            Order History
+          <Divider sx={{ mb: 3, borderColor: 'rgba(255, 255, 255, 0.08)' }} />
+          <Typography variant="subtitle1" sx={{ mb: 2, fontWeight: 800, color: '#F8FAFC', letterSpacing: 1 }}>
+            ORDER HISTORY
           </Typography>
           <List dense disablePadding>
             {pastOrders.slice(0, 5).map((o) => {
@@ -265,7 +272,7 @@ export default function MyFoodOrders({ user }) {
                 <ListItem
                   key={o._id}
                   disableGutters
-                  sx={{ borderBottom: '1px solid', borderColor: 'divider', py: 0.5 }}
+                  sx={{ borderBottom: '1px solid', borderColor: 'rgba(255, 255, 255, 0.04)', py: 1.5 }}
                   secondaryAction={
                     canRate ? (
                       <Button
@@ -283,11 +290,16 @@ export default function MyFoodOrders({ user }) {
                 >
                   <ListItemText
                     primary={
-                      <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-                        <Typography variant="body2" sx={{ fontWeight: 600 }}>
+                      <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
+                        <Typography sx={{ fontWeight: 800, color: '#F8FAFC' }}>
                           #{String(o._id).slice(-6).toUpperCase()}
                         </Typography>
-                        <Chip label={cfg.label} color={cfg.color} size="small" variant="outlined" />
+                        <Chip 
+                          label={cfg.label} 
+                          size="small" 
+                          variant="outlined" 
+                          sx={{ fontWeight: 700, color: '#94A3B8', borderColor: 'rgba(255, 255, 255, 0.1)' }} 
+                        />
                       </Box>
                     }
                     secondary={`${o.items?.map((i) => `${i.name} ×${i.quantity}`).join(', ')} · ₹${o.totalAmount?.toFixed(2)}`}

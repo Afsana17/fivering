@@ -51,6 +51,9 @@ exports.createEvent = async (req, res) => {
       venue: venueId,
       organizer: req.user.id,
       images: req.body.images || [], // Added to support image uploads
+      // Optional display overrides for venue details on the frontend
+      venueName: req.body.venueName,
+      venueAddress: req.body.venueAddress,
     };
     
     const event = new Event(eventData);
@@ -116,7 +119,21 @@ exports.updateEvent = async (req, res) => {
       return res.status(403).json({ success: false, message: 'Not authorized to update this event' });
     }
     
-    const ALLOWED_FIELDS = ['title', 'description', 'sport', 'eventType', 'startDate', 'endDate', 'status', 'ticketCategories', 'enabledVendors', 'coaches', 'images'];
+    const ALLOWED_FIELDS = [
+      'title',
+      'description',
+      'sport',
+      'eventType',
+      'startDate',
+      'endDate',
+      'status',
+      'ticketCategories',
+      'enabledVendors',
+      'coaches',
+      'images',
+      'venueName',
+      'venueAddress',
+    ];
     ALLOWED_FIELDS.forEach((key) => { if (req.body[key] !== undefined) event[key] = req.body[key]; });
     await event.save();
     
